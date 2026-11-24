@@ -24,7 +24,7 @@ Notify after hourly sync. Metrics: `roas`, `cpa`, `spend_pace`. Operators: `lt`,
 | `automate_upsert_alert_rule` | Omit `rule_id` to create |
 | `automate_delete_alert_rule` | `rule_id` required |
 
-## SEO / AEO alerts (admin, Starter+)
+## SEO / AEO alerts (admin; Pro, Agency, or Solo with the SEO add-on)
 
 Metrics: `gsc_position`, `gsc_ctr`, `gsc_clicks`, `ai_sessions`. Never pauses spend.
 

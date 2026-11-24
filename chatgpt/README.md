@@ -2,7 +2,7 @@
 
 ChatGPT package for Kampalo's hosted MCP server (`https://be.kampalo.com/mcp`). Same skills and server as the Claude plugin in `../claude`.
 
-Users connect with **OAuth**: ChatGPT registers itself, the user signs in on Kampalo's page and clicks **Allow access**. No API key is needed. Requires Kampalo Starter or Enterprise.
+Users connect with **OAuth**: ChatGPT registers itself, the user signs in on Kampalo's page and clicks **Allow access**. No API key is needed. Requires Kampalo Solo, Pro or Agency; pauses, budget changes, ads alerts and ROAS rules need Pro or Agency.
 
 | File | Purpose |
 | --- | --- |

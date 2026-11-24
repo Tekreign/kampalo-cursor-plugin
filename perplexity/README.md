@@ -2,7 +2,7 @@
 
 Perplexity package for Kampalo's hosted MCP server (`https://be.kampalo.com/mcp`). It is an [Agent Plugins](https://agent-plugins.org/specification) 1.0.0 bundle with the same server and skills as the ChatGPT package in `../chatgpt`.
 
-Users connect with **OAuth**: Perplexity registers itself, the user signs in on Kampalo's page and clicks **Allow access**. No API key is needed. Perplexity skips connectors that need fixed headers, so `mcp.json` must never carry one. Requires Kampalo Starter or Enterprise.
+Users connect with **OAuth**: Perplexity registers itself, the user signs in on Kampalo's page and clicks **Allow access**. No API key is needed. Perplexity skips connectors that need fixed headers, so `mcp.json` must never carry one. Requires Kampalo Solo, Pro or Agency; pauses, budget changes, ads alerts and ROAS rules need Pro or Agency.
 
 | File | Purpose |
 | --- | --- |

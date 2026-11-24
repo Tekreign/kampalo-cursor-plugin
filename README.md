@@ -21,7 +21,7 @@ Until then, install from the plugin repo:
 grok plugin install Tekreign/kampalo-cursor-plugin
 ```
 
-Set `KAMPALO_MCP_API_KEY` to your personal `kmp_…` key from Kampalo **Settings → API Keys** (Starter and Enterprise). On first tool use Grok calls `https://be.kampalo.com/mcp` with `Authorization: Bearer …`.
+Set `KAMPALO_MCP_API_KEY` to your personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). On first tool use Grok calls `https://be.kampalo.com/mcp` with `Authorization: Bearer …`.
 
 Every tool also needs a Kampalo `user_id` or `user_email`. Ask the user if neither is known. A personal key already binds your user, so you can omit both.
 
@@ -34,7 +34,7 @@ The same repo ships Cursor packaging next to the Grok files. Both use the same `
 | `.grok-plugin/plugin.json` | `.cursor-plugin/plugin.json` |
 | `.mcp.json` (`${KAMPALO_MCP_API_KEY}`) | `mcp.json` (`${env:KAMPALO_MCP_API_KEY}`) |
 
-1. Generate a key in Kampalo **Settings → API Keys**.
+1. Generate a key in Kampalo **Settings → Plugins & API keys**.
 2. Set it in the environment Cursor starts from, then restart Cursor:
 
    ```powershell
@@ -72,7 +72,7 @@ The Perplexity plugin lives in [`perplexity/`](perplexity/): an Agent Plugins bu
 | --- | --- |
 | MCP endpoint | `https://be.kampalo.com/mcp` (streamable HTTP) |
 | Auth | `Authorization: Bearer ${KAMPALO_MCP_API_KEY}` |
-| Secret | Personal `kmp_…` key from Kampalo **Settings → API Keys** (Starter and Enterprise). Scoped to your account, plan and role. |
+| Secret | Personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). Scoped to your account, plan and role. |
 
 The plugin talks only to that MCP host. It does not read local `.env` / SSH keys or send telemetry elsewhere.
 

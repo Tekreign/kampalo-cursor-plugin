@@ -7,7 +7,7 @@ description: Brief Kampalo campaign and marketing performance from synced databa
 
 Read metrics only from the Kampalo MCP server (`kampalo`). Tools wrap synced Postgres. They do not call Google, Meta, or Shopify live APIs.
 
-If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so (connecting needs a Starter or Enterprise plan). Do not invent spend, ROAS, conversions, or rankings.
+If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so (connecting needs a Solo, Pro or Agency plan). Do not invent spend, ROAS, conversions, or rankings.
 
 ## Scope
 

@@ -24,7 +24,7 @@ Every tool needs `user_id` or `user_email`. Ask if missing. Pass `client_id` onl
 | Pause live | `automate_confirm_action` with `action_id` **and** `confirm=true` after the user explicitly agrees |
 | Cancel a proposal | `automate_dismiss_action` |
 | Notify on bad ROAS/CPA | `automate_upsert_alert_rule` (admin). Hourly sync evaluates; notify only. |
-| Notify on SEO / AI referrals | `automate_upsert_seo_alert_rule` (admin, Starter+) — never pauses ads |
+| Notify on SEO / AI referrals | `automate_upsert_seo_alert_rule` (admin; Pro, Agency, or Solo with the SEO add-on) — never pauses ads |
 | Auto-pause if ROAS stays low | `automate_upsert_automation_rule` — defaults `dry_run=true`, `is_active=false`. Live enable needs `confirm_live=true` |
 | Performance report | `automate_generate_report` — JSON from synced DB, not PDF |
 

@@ -6,7 +6,7 @@ Ask Claude about your marketing performance in [Kampalo](https://kampalo.com): G
 
 ## What you need
 
-- A Kampalo **Starter** or **Enterprise** plan
+- A Kampalo **Solo**, **Pro** or **Agency** plan (pauses, budget changes, ads alerts and ROAS rules need Pro or Agency)
 - At least one platform connected in Kampalo (Google Ads, Meta Ads, GA4, Search Console or Shopify)
 
 ## Connect

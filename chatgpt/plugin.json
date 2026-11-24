@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Kampalo",
         "shortDescription": "Ads & analytics for marketers",
-        "longDescription": "Kampalo brings your synced marketing data into ChatGPT. Ask how your Google Ads and Meta Ads campaigns are doing, compare ROAS across platforms, check GA4 traffic and checkout funnels, review Search Console queries and Lighthouse audits, and see your Shopify store overview.\n\nKampalo can also act on what it finds. It proposes campaign pauses and budget changes that only run after you confirm them, and it manages your ads and SEO alert rules and ROAS pause rules within the permissions of your role.\n\nKampalo only reads data from the Google, Meta and Shopify accounts you have connected in Kampalo. Requires a Kampalo Starter or Enterprise plan.",
+        "longDescription": "Kampalo brings your synced marketing data into ChatGPT. Ask how your Google Ads and Meta Ads campaigns are doing, compare ROAS across platforms, check GA4 traffic and checkout funnels, review Search Console queries and Lighthouse audits, and see your Shopify store overview.\n\nKampalo can also act on what it finds. It proposes campaign pauses and budget changes that only run after you confirm them, and it manages your ads and SEO alert rules and ROAS pause rules within the permissions of your role.\n\nKampalo only reads data from the Google, Meta and Shopify accounts you have connected in Kampalo. Requires a Kampalo Solo, Pro or Agency plan; pauses, budget changes, ads alerts and ROAS rules need Pro or Agency.",
         "developerName": "Kampalo",
         "category": "Business",
         "capabilities": [
