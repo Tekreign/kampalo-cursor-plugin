@@ -41,7 +41,7 @@ The plugin contains two skills and one remote MCP server, `https://be.kampalo.co
 ## Privacy and support
 
 - Privacy policy: https://kampalo.com/privacy
-- Support: connect@tekreign.com
+- Support: connect@kampalo.com
 
 ## License
 

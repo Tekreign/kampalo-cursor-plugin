@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kampalo",
+  "version": "0.4.0",
+  "description": "Brief synced Google Ads, Meta Ads, GA4, Search Console and Shopify performance in Kampalo; propose and confirm campaign pauses and budget changes; manage ads and SEO alerts and ROAS pause rules; generate reports.",
+  "author": {
+    "name": "Kampalo",
+    "email": "connect@kampalo.com",
+    "url": "https://kampalo.com"
+  },
+  "homepage": "https://kampalo.com",
+  "repository": "https://github.com/Tekreign/kampalo-cursor-plugin",
+  "license": "MIT",
+  "keywords": ["marketing", "google ads", "meta ads", "ga4", "search console", "shopify", "roas"]
+}

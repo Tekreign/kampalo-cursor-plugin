@@ -62,6 +62,10 @@ Install in Claude Code from this repo's marketplace (`.claude-plugin/marketplace
 
 Run `/mcp`, choose `kampalo`, and sign in to Kampalo when prompted.
 
+## Perplexity
+
+The Perplexity plugin lives in [`perplexity/`](perplexity/): an Agent Plugins bundle (`plugin.json`, `mcp.json`, `skills/`) that connects with OAuth. Build `dist/kampalo-perplexity.zip` with `perplexity/build.ps1` and upload it under Perplexity → Plugins → Add custom → Upload plugin. Its skills are a copy of `chatgpt/skills/`. Keep them in sync.
+
 ## Network and credentials
 
 | What | Value |
