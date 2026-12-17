@@ -13,7 +13,7 @@ If only `kampalo_find_tools`, `kampalo_run_read_tool` and `kampalo_run_write_too
 
 ## Start
 
-Most SEO tools need `site_url`, the connected Search Console property, such as `https://example.com/` or `sc-domain:example.com`. Get it from `search_console_list_sites`. For "what should I do first?", call `seo_intel_get_this_week`.
+Most SEO tools need `site_url`, the connected Search Console property. Get it from `search_console_list_sites` and pass it exactly as returned. For "what should I do first?", call `seo_intel_get_this_week`.
 
 ## Tools by question
 

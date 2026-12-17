@@ -17,7 +17,7 @@ Tool names and parameters: [tools.md](tools.md)
 
 1. The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`.
 2. Pass `client_id` only when the user names a brand. Find it with `brands_list`. Otherwise omit it to use the active brand.
-3. Pass dates **only if the user asked for a range**. Check the tool's own date arguments: they differ between tools.
+3. Limit the period **only if the user asked for a range**. Each tool's schema says how it takes the period: they differ.
 4. If only `kampalo_find_tools`, `kampalo_run_read_tool` and `kampalo_run_write_tool` are listed, run every tool named here through them.
 
 ## Workflow
@@ -28,7 +28,7 @@ Tool names and parameters: [tools.md](tools.md)
 | User asks about | Tools |
 | --- | --- |
 | Google vs Meta | `meta_insights_compare_platforms` |
-| Google + Meta totals or daily trends | `workspace_get_overall_stats`, `workspace_get_overall_trends` |
+| Google and Meta totals or daily trends | `workspace_get_overall_stats`, `workspace_get_overall_trends` |
 | Google Ads | `google_ads_get_summary`, then `google_ads_get_campaigns` |
 | Meta Ads | `meta_ads_get_summary`, then `meta_ads_get_campaigns` |
 | TikTok Ads | `tiktok_list_connections`, then `tiktok_get_analytics` |
@@ -43,8 +43,8 @@ Tool names and parameters: [tools.md](tools.md)
 | Facebook Page or Instagram | `meta_organic_get_overview` first, then the page or IG tool |
 | Everything for one website | `boards_list`, then `boards_get_overview` |
 
-3. Set `activity_only: true` on the ads summary and campaign tools when the user wants active campaigns only.
-4. Use `sort_by: roas` for "best ROAS" and `sort_by: spend` for "where is the money going".
+3. Set `activity_only` on the ads summary and campaign tools when the user wants active campaigns only.
+4. Order campaigns by ROAS for "best ROAS" and by spend for "where is the money going".
 
 ## Answer
 

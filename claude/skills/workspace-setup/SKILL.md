@@ -19,7 +19,7 @@ Call `workspace_check_integrations` and `overview_get_account` to see what is co
 
 | User wants | Tools |
 | --- | --- |
-| A platform connected | `connect_google_ads`, `connect_google_analytics`, `connect_search_console`, `connect_meta`, `connect_tiktok`, `connect_shopify` (`shop`: `example.myshopify.com`), `connect_bing`, `connect_slack`, `connect_mailbox` (`provider`: `gmail` or `outlook`) |
+| A platform connected | `connect_google_ads`, `connect_google_analytics`, `connect_search_console`, `connect_meta`, `connect_tiktok`, `connect_shopify` (`shop`: the store's myshopify domain), `connect_bing`, `connect_slack`, `connect_mailbox` (`provider`: `gmail` or `outlook`) |
 | Page and Instagram insights | `connect_meta` with `product=meta_organic` |
 | Accounts chosen for reporting | `google_ads_list_customers`, `google_ads_bulk_select`; `meta_list_ad_accounts_with_campaigns`, `meta_bulk_select` |
 | Missing or old data | `workspace_list_sync_jobs`, then `workspace_refresh_all_accounts` |
