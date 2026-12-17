@@ -1,15 +1,10 @@
-# Kampalo plugin for Grok Build
+# Kampalo plugins for AI assistants
 
 [![Kampalo MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.kampalo/kampalo/badges/score.svg)](https://glama.ai/mcp/connectors/com.kampalo/kampalo)
 
-[Grok Build](https://github.com/xai-org/plugin-marketplace) plugin that connects to Kampalo’s hosted FastMCP server. Grok can **read synced ads/SEO/GA4 data** and run the automations Kampalo already has: pause proposals, ads/SEO alerts, ROAS pause rules, and report JSON.
+Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes in Kampalo after you confirm them.
 
-This plugin does not add product APIs. It wires Grok to `python manage.py run_mcp_server`:
-
-- Read tools from `marketing/agents/suites.py` (synced Postgres)
-- `automate_*` tools from `marketing/agents/automation_backend.py` (same services as `/api/marketing/actions/`, alert rules, automation rules, reports)
-
-In-app Kai (LangGraph) stays **read-only**. Only this MCP catalog has `automate_*`.
+The server has over 500 tools, covering almost everything a person can do in the Kampalo app. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
 
 ## Installation
 
@@ -23,7 +18,7 @@ grok plugin install Tekreign/kampalo-cursor-plugin
 
 Set `KAMPALO_MCP_API_KEY` to your personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). On first tool use Grok calls `https://be.kampalo.com/mcp` with `Authorization: Bearer …`.
 
-Every tool also needs a Kampalo `user_id` or `user_email`. Ask the user if neither is known. A personal key already binds your user, so you can omit both.
+Your personal key already identifies you, so tools need no `user_id` or `user_email`.
 
 ## Cursor
 
@@ -51,7 +46,7 @@ Without the plugin, the same server works from a project or user `~/.cursor/mcp.
 
 ## Claude (claude.ai, Cowork, Claude Code)
 
-The Claude plugin lives in [`claude/`](claude/) and is what the Claude directory lists. It uses OAuth: Claude asks you to sign in to Kampalo the first time, so there is no `KAMPALO_MCP_API_KEY` to set. Its skills are a copy of `skills/` without the `user_id` / `user_email` step, because the signed-in account is applied automatically. Keep both copies in sync when you edit a skill.
+The Claude plugin lives in [`claude/`](claude/) and is what the Claude directory lists. It uses OAuth: Claude asks you to sign in to Kampalo the first time, so there is no `KAMPALO_MCP_API_KEY` to set.
 
 Install in Claude Code from this repo's marketplace (`.claude-plugin/marketplace.json` points at `./claude`):
 
@@ -62,67 +57,79 @@ Install in Claude Code from this repo's marketplace (`.claude-plugin/marketplace
 
 Run `/mcp`, choose `kampalo`, and sign in to Kampalo when prompted.
 
-## Perplexity
+## Gemini CLI
 
-The Perplexity plugin lives in [`perplexity/`](perplexity/): an Agent Plugins bundle (`plugin.json`, `mcp.json`, `skills/`) that connects with OAuth. Build `dist/kampalo-perplexity.zip` with `perplexity/build.ps1` and upload it under Perplexity → Plugins → Add custom → Upload plugin. Its skills are a copy of `chatgpt/skills/`. Keep them in sync.
+```text
+gemini extensions install https://github.com/Tekreign/kampalo-cursor-plugin
+```
+
+Already installed? Run `gemini extensions update kampalo`. Gemini asks you to sign in to Kampalo on first use.
+
+The extension connects with `?toolsets=router`, which lists three tools (find, run a read tool, run a write tool) instead of all 500+, so the tool list stays inside Gemini's limits.
+
+## ChatGPT and Perplexity
+
+[`chatgpt/`](chatgpt/) and [`perplexity/`](perplexity/) are Agent Plugins bundles that connect with OAuth. Build their upload ZIPs with `build.ps1`; each folder's README has the upload steps.
+
+## Editing skills
+
+Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`, `chatgpt/` and `perplexity/` and rebuilds the ZIPs in `dist/`. Raise the version in every manifest when you release.
 
 ## Network and credentials
 
 | What | Value |
 | --- | --- |
 | MCP endpoint | `https://be.kampalo.com/mcp` (streamable HTTP) |
-| Auth | `Authorization: Bearer ${KAMPALO_MCP_API_KEY}` |
+| Fewer tools | Add `?toolsets=paid,seo` for some groups, or `?toolsets=router` for three tools that reach all of them. Groups: `paid`, `seo`, `analytics`, `commerce`, `content`, `automate`, `reports`, `leads`, `account`, `workspace` |
+| Auth | Grok and Cursor: `Authorization: Bearer ${KAMPALO_MCP_API_KEY}`. The others: OAuth sign-in |
 | Secret | Personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). Scoped to your account, plan and role. |
 
 The plugin talks only to that MCP host. It does not read local `.env` / SSH keys or send telemetry elsewhere.
 
-## What Grok can do
+## What it can do
 
-With MCP up and a Kampalo user who can mutate data (admin, or enterprise manager/marketer) for confirms. Alert/automation rule writes are **admin only**.
+- **Read:** Google Ads, Meta Ads, TikTok, SA360, GA4, Search Console, Bing, Lighthouse, Shopify, profit, Facebook Page, Instagram, Google reviews, leads and boards
+- **Campaigns:** propose and confirm pauses and budget changes, enable campaigns, create and edit Meta campaigns
+- **Watch:** ads and SEO alerts, ROAS pause rules (dry run until you turn them on), Kampalo agents and their approval queue
+- **Work:** leads, messages and sequences, content briefs, review replies, reports and schedules
+- **Set up:** connect platforms with a sign-in link, manage brands, team access and the plan
 
-1. Brief Google vs Meta, SEO, GA4, and organic Page/IG from synced stats
-2. Propose pausing a weak selected campaign
-3. Confirm that proposal (`confirm=true`) — writes `PAUSED` to Google or Meta
-4. Create ads alerts (ROAS / CPA / spend pace) and SEO/AEO alerts
-5. Create a dry-run ROAS automation rule; enable live only with `confirm_live=true`
-6. Generate a performance report JSON (no PDF bytes over MCP)
+## Safety
 
-## What it cannot do
-
-- Connect OAuth, change budgets, create campaigns, or write Shopify/TikTok
-- Pause without a catalog-backed proposal + explicit confirm
-- Act as a view-only user for confirms or rule admin
-- Invent metrics if MCP is down or the DB has no rows
+- Pause and budget proposals change nothing live until `automate_confirm_action` with `confirm=true`. Budget proposals are limited to 20% up or down.
+- Other changes return a preview until they are called with `confirm=true`. Ads and SEO alert rules are saved at once.
+- ROAS rules go live only with `confirm_live=true`.
+- View-only users cannot confirm changes, and rules need an admin.
 
 ## Layout
 
 ```text
 kampalo-cursor-plugin/
-├── .grok-plugin/plugin.json
-├── .mcp.json
-├── .cursor-plugin/plugin.json
-├── mcp.json
-├── .claude-plugin/plugin.json
-├── .claude-plugin/marketplace.json
-├── skills/campaign-performance-brief/
-├── skills/automate-kampalo-work/
-├── assets/logo.svg
-├── LICENSE
-└── README.md
+├── skills/                          the only copy to edit
+├── build.ps1                        copies skills and builds the ZIPs
+├── .grok-plugin/, .mcp.json         Grok Build
+├── .cursor-plugin/, mcp.json        Cursor
+├── .claude-plugin/, claude/         Claude
+├── gemini-extension.json, GEMINI.md Gemini CLI
+├── chatgpt/
+├── perplexity/
+└── server.json                      MCP Registry
 ```
 
 ## Skills
 
 | Skill | When |
 | --- | --- |
-| `campaign-performance-brief` | Read synced Google Ads, Meta Ads, Search Console, GA4, Page/IG |
-| `automate-kampalo-work` | Propose/confirm pauses, alerts, ROAS rules, report JSON |
+| `campaign-performance-brief` | Answers questions about Google Ads, Meta Ads, TikTok, GA4, Shopify, profit, budgets and organic social |
+| `seo-and-content` | Search Console, rankings, competitors, AI visibility, site audits, content briefs and Google review replies |
+| `leads-and-conversations` | Leads, stages, follow-up tasks, messages by email, WhatsApp, Messenger and Instagram, and sequences |
+| `automate-kampalo-work` | Pauses, budgets, Meta campaigns, alerts, ROAS rules, agents and approvals, reports, boards and connections |
 
 ## Example prompts
 
 **Read**
 
-> Use my Kampalo email `you@company.com`. Brief Google vs Meta. Which campaigns have the worst ROAS?
+> Brief Google vs Meta. Which campaigns have the worst ROAS?
 
 **Propose (no live pause)**
 

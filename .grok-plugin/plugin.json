@@ -1,7 +1,7 @@
 {
   "name": "kampalo",
-  "version": "0.3.0",
-  "description": "Kampalo for Grok Build: brief synced Google Ads, Meta Ads, GA4, and Search Console; propose and confirm campaign pauses; manage ads and SEO alerts and ROAS pause rules; generate report JSON.",
+  "version": "0.5.0",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets only after you confirm.",
   "author": {
     "name": "Kampalo",
     "url": "https://kampalo.com"

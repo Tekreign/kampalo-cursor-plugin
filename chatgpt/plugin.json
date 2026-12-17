@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kampalo",
-  "version": "0.4.0",
-  "description": "Brief synced Google Ads, Meta Ads, GA4, Search Console and Shopify performance in Kampalo; propose and confirm campaign pauses and budget changes; manage ads and SEO alerts and ROAS pause rules.",
+  "version": "0.5.0",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets only after you confirm.",
   "author": {
     "name": "Kampalo",
-    "email": "connect@kampalo.com",
+    "email": "connect@tekreign.com",
     "url": "https://kampalo.com"
   },
   "homepage": "https://kampalo.com",
@@ -17,13 +17,14 @@
       "interface": {
         "displayName": "Kampalo",
         "shortDescription": "Ads & analytics for marketers",
-        "longDescription": "Kampalo brings your synced marketing data into ChatGPT. Ask how your Google Ads and Meta Ads campaigns are doing, compare ROAS across platforms, check GA4 traffic and checkout funnels, review Search Console queries and Lighthouse audits, and see your Shopify store overview.\n\nKampalo can also act on what it finds. It proposes campaign pauses and budget changes that only run after you confirm them, and it manages your ads and SEO alert rules and ROAS pause rules within the permissions of your role.\n\nKampalo only reads data from the Google, Meta and Shopify accounts you have connected in Kampalo. Requires a Kampalo Solo, Pro or Agency plan; pauses, budget changes, ads alerts and ROAS rules need Pro or Agency.",
+        "longDescription": "Kampalo brings your marketing data into ChatGPT. Ask how your Google Ads, Meta Ads and TikTok campaigns are doing, compare ROAS across platforms, check GA4 traffic and checkout funnels, review Search Console rankings, competitors and AI visibility, see Shopify sales and profit, and work your leads inbox.\n\nKampalo can also act on what it finds: pause campaigns, change budgets, build Meta campaigns, set alerts and ROAS rules, message leads, schedule reports and run Kampalo agents, within the permissions of your role. Campaign, budget and messaging changes only run after you confirm them.\n\nKampalo only uses the Google, Meta, TikTok, Shopify and other accounts you have connected in Kampalo. Requires a Kampalo Solo, Pro or Agency plan; pauses, budget changes, ads alerts, ROAS rules and agents need Pro or Agency.",
         "developerName": "Kampalo",
         "category": "Business",
         "capabilities": [
-          "Read ads and analytics data",
-          "Propose campaign changes",
-          "Manage alert rules"
+          "Read ads, analytics, SEO and store data",
+          "Change campaigns and budgets after you confirm",
+          "Work leads and messages",
+          "Manage alerts, agents and reports"
         ],
         "websiteURL": "https://kampalo.com",
         "supportURL": "https://kampalo.com/help",
@@ -89,12 +90,12 @@
           ]
         },
         "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
-        "commerce": false,
-        "commerce_description": "Kampalo does not sell products or process payments in ChatGPT. Budget changes only adjust existing ad budgets after the user confirms."
+        "commerce": true,
+        "commerce_description": "Kampalo does not take card details in ChatGPT. When the user asks, Kampalo can return a Stripe Checkout link for a Kampalo plan or token pack, or change the plan on the card already saved in Kampalo, after the user confirms the price. Ad budget changes only adjust the user's own ad accounts."
       },
       "publication": {
         "countries": ["US", "GB"],
-        "release_notes": "Initial release: ads, SEO, GA4 and Shopify briefs, confirmed campaign pauses and budget changes, and alert and ROAS rules."
+        "release_notes": "Adds TikTok, profit, the full SEO suite, leads and messaging, Meta campaign building, Kampalo agents and approvals, report schedules and boards."
       }
     }
   }

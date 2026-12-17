@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kampalo",
-  "version": "0.4.0",
-  "description": "Brief synced Google Ads, Meta Ads, GA4, Search Console and Shopify performance in Kampalo; propose and confirm campaign pauses and budget changes; manage ads and SEO alerts and ROAS pause rules; generate reports.",
+  "version": "0.5.0",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets only after you confirm.",
   "author": {
     "name": "Kampalo",
-    "email": "connect@kampalo.com",
+    "email": "connect@tekreign.com",
     "url": "https://kampalo.com"
   },
   "homepage": "https://kampalo.com",
