@@ -1,6 +1,6 @@
 ---
 name: campaign-performance-brief
-description: Brief marketing performance from Kampalo's synced data. Use when the user asks about Google Ads, Meta Ads, TikTok Ads, Search Ads 360, ROAS, spend, budget pacing, creatives, GA4, Shopify sales, profit, customer lifetime value, Facebook Page or Instagram insights, or wants platforms or brands compared in Kampalo.
+description: Brief marketing performance from Kampalo's synced data. Use when the user asks about Google Ads, Meta Ads, TikTok Ads, Search Ads 360, ROAS, spend, budget pacing, creatives or GA4 traffic, why ad results changed, or wants platforms or brands compared in Kampalo.
 ---
 
 # Campaign performance brief
@@ -9,7 +9,7 @@ Read metrics only from the Kampalo MCP server (`kampalo`). Most read tools retur
 
 If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so (connecting needs a Solo, Pro or Agency plan). Never invent spend, ROAS, conversions or rankings.
 
-For SEO, rankings or content use `seo-and-content`. For leads and customer messages use `leads-and-conversations`. To change anything use `automate-kampalo-work`.
+For SEO, rankings or content use `seo-and-content`. For Shopify detail and profit use `store-and-profit`. For organic posts, comments and reviews use `social-and-reviews`. For leads and customer messages use `leads-and-conversations`. For a report to send use `client-reports`. To pause a campaign or change its budget use `automate-kampalo-work`.
 
 Tool names and parameters: [tools.md](tools.md)
 

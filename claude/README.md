@@ -19,10 +19,15 @@ To disconnect, remove the Kampalo connector in Claude's settings.
 
 | Skill | What it does |
 | --- | --- |
-| `campaign-performance-brief` | Answers questions about Google Ads, Meta Ads, TikTok, GA4, Shopify, profit, budgets and organic social |
-| `seo-and-content` | Search Console, rankings, competitors, AI visibility, site audits, content briefs and Google review replies |
+| `campaign-performance-brief` | Answers questions about Google Ads, Meta Ads, TikTok, GA4, creatives and budget pacing |
+| `store-and-profit` | Shopify sales, products, repeat customers, lifetime value, costs and contribution margin |
+| `seo-and-content` | Search Console, rankings, competitors, AI visibility, site audits and content briefs |
+| `social-and-reviews` | Facebook Page and Instagram results, comments and moderation, Google review replies |
 | `leads-and-conversations` | Leads, stages, follow-up tasks, messages by email, WhatsApp, Messenger and Instagram, and sequences |
-| `automate-kampalo-work` | Pauses, budgets, Meta campaigns, alerts, ROAS rules, agents and approvals, reports, boards and connections |
+| `meta-campaign-builder` | Builds and edits Meta campaigns, ad sets and ads, paused until you approve them |
+| `client-reports` | Reports by email or on a schedule, templates, branding, boards and share links |
+| `automate-kampalo-work` | Pauses, campaign budgets, alerts, ROAS rules, agents and approvals |
+| `workspace-setup` | Connections, brands, team access, data syncs and monthly spend targets |
 
 ## Try asking
 
@@ -34,10 +39,13 @@ To disconnect, remove the Kampalo connector in Claude's settings.
 - "Which keywords do my competitors rank for that I don't?"
 - "Show new leads nobody has answered and draft a reply."
 - "What are my Kampalo agents waiting for me to approve?"
+- "Did my ads make a profit last month after product costs?"
+- "Email me a PDF report for last month."
+- "Draft replies to my unanswered Google reviews."
 
 ## What the plugin connects to
 
-The plugin contains four skills and one remote MCP server, `https://be.kampalo.com/mcp`, run by Kampalo. It runs no local code and sends data nowhere else.
+The plugin contains nine skills and one remote MCP server, `https://be.kampalo.com/mcp`, run by Kampalo. It runs no local code and sends data nowhere else.
 
 - **Reads** mostly return marketing data Kampalo has already synced for your account.
 - **Changes** are sent from Kampalo to the platform concerned, such as Google Ads, Meta or WhatsApp. Claude shows a proposal or preview first and applies it when you confirm. Alert rules are saved in Kampalo as soon as you ask for them.

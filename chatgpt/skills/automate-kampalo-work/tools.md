@@ -29,12 +29,9 @@ Rule platforms are `all`, `google` or `meta`. Leave out `rule_id` to create a ru
 | Tool | Notes |
 | --- | --- |
 | `campaigns_set_status` | Pause or enable now; can be undone. Enabling starts spending |
-| `meta_create_campaign`, `meta_create_adset`, `meta_create_ad` | New Meta campaigns are paused unless `status` says otherwise |
 | `meta_update_campaign`, `meta_update_adset`, `meta_update_ad` | Edit. Budgets in minor units |
-| `meta_delete_campaign`, `meta_delete_adset`, `meta_delete_ad` | Cannot be undone |
-| `budgets_create`, `budgets_update`, `budgets_delete` | Monthly budget targets in Kampalo; these do not change ad platforms |
 
-There is no tool to create Google Ads or TikTok campaigns.
+To create, restructure or delete Meta campaigns use the `meta-campaign-builder` skill. There is no tool to create Google Ads or TikTok campaigns.
 
 ## Agents and approvals (Pro or Agency)
 
@@ -47,22 +44,8 @@ There is no tool to create Google Ads or TikTok campaigns.
 | `agents_list_memory`, `agents_add_memory`, `agents_delete_memory` | Save only what the user said |
 | `agents_get_policy`, `agents_update_policy` | Admin. Turn agents on or off and set limits |
 
-## Reports and boards
+## Plan
 
 | Tool | Notes |
 | --- | --- |
-| `automate_generate_report` | Report data as JSON |
-| `automate_email_report` | PDF by email, to the user by default. Other recipients need `confirm=true` |
-| `reports_list_templates`, `reports_list_options`, `reports_preview` | What a report can contain |
-| `reports_create_schedule`, `reports_update_schedule`, `reports_run_schedule` | Daily, weekly or monthly |
-| `boards_suggest`, `boards_create`, `boards_share`, `boards_unshare` | `boards_share` makes a public link |
-
-## Connections, brands and team
-
-| Tool | Notes |
-| --- | --- |
-| `connect_google_ads`, `connect_google_analytics`, `connect_search_console`, `connect_meta`, `connect_tiktok`, `connect_shopify`, `connect_bing`, `connect_slack`, `connect_mailbox` | Return a sign-in link for the user to open |
-| `workspace_refresh_all_accounts` | Re-sync ad accounts |
-| `brands_list`, `brands_create`, `brands_update` | Agency brands |
-| `team_list`, `team_update`, `team_add_brand_access` | People, roles and brand access |
 | `plan_get_current`, `plan_get_usage`, `plan_check_feature` | Plan and limits |

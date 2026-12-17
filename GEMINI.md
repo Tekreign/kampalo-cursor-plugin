@@ -12,10 +12,15 @@ Kampalo has over 500 tools, so this extension lists three that reach all of them
 
 ## Skills
 
-- `campaign-performance-brief`: Google Ads, Meta Ads, TikTok, GA4, Shopify, profit, Facebook Page and Instagram.
-- `seo-and-content`: Search Console, rankings, competitors, AI visibility, content and Google reviews.
+- `campaign-performance-brief`: Google Ads, Meta Ads, TikTok, GA4, creatives and pacing.
+- `store-and-profit`: Shopify sales, lifetime value, costs and contribution margin.
+- `seo-and-content`: Search Console, rankings, competitors, AI visibility and content.
+- `social-and-reviews`: Facebook Page, Instagram, comments, moderation and Google reviews.
 - `leads-and-conversations`: leads, follow-up tasks, messages and sequences.
-- `automate-kampalo-work`: pauses, budgets, campaigns, alerts, rules, agents, reports and connections.
+- `meta-campaign-builder`: create and edit Meta campaigns, ad sets and ads.
+- `client-reports`: reports, schedules, templates, branding and boards.
+- `automate-kampalo-work`: pauses, campaign budgets, alerts, rules, agents and approvals.
+- `workspace-setup`: connections, brands, team access and monthly targets.
 
 ## Rules
 

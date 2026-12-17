@@ -73,7 +73,7 @@ The extension connects with `?toolsets=router`, which lists three tools (find, r
 
 ## Editing skills
 
-Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`, `chatgpt/` and `perplexity/` and rebuilds the ZIPs in `dist/`. Raise the version in every manifest when you release.
+Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`, `chatgpt/` and `perplexity/` and rebuilds the ZIPs in `dist/`. Raise the version in every plugin manifest when you release. `server.json` describes the hosted server, so raise it only when that listing changes, then publish it to the MCP Registry.
 
 ## Network and credentials
 
@@ -120,10 +120,15 @@ kampalo-cursor-plugin/
 
 | Skill | When |
 | --- | --- |
-| `campaign-performance-brief` | Answers questions about Google Ads, Meta Ads, TikTok, GA4, Shopify, profit, budgets and organic social |
-| `seo-and-content` | Search Console, rankings, competitors, AI visibility, site audits, content briefs and Google review replies |
+| `campaign-performance-brief` | Answers questions about Google Ads, Meta Ads, TikTok, GA4, creatives and budget pacing |
+| `store-and-profit` | Shopify sales, products, repeat customers, lifetime value, costs and contribution margin |
+| `seo-and-content` | Search Console, rankings, competitors, AI visibility, site audits and content briefs |
+| `social-and-reviews` | Facebook Page and Instagram results, comments and moderation, Google review replies |
 | `leads-and-conversations` | Leads, stages, follow-up tasks, messages by email, WhatsApp, Messenger and Instagram, and sequences |
-| `automate-kampalo-work` | Pauses, budgets, Meta campaigns, alerts, ROAS rules, agents and approvals, reports, boards and connections |
+| `meta-campaign-builder` | Builds and edits Meta campaigns, ad sets and ads, paused until you approve them |
+| `client-reports` | Reports by email or on a schedule, templates, branding, boards and share links |
+| `automate-kampalo-work` | Pauses, campaign budgets, alerts, ROAS rules, agents and approvals |
+| `workspace-setup` | Connections, brands, team access, data syncs and monthly spend targets |
 
 ## Example prompts
 
