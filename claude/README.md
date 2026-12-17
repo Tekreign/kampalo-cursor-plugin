@@ -54,7 +54,7 @@ The plugin contains nine skills and one remote MCP server, `https://be.kampalo.c
 ## Privacy and support
 
 - Privacy policy: https://kampalo.com/privacy
-- Support: connect@tekreign.com
+- Support: https://kampalo.com/help
 
 ## License
 
