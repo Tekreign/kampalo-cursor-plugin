@@ -36,7 +36,7 @@ Schedules are active as soon as they are saved unless `is_active=false`. They ne
 
 ## Rules
 
-1. Most changes return a preview until `confirm=true`. `automate_email_report` is different: with no `email_to` it emails the user at once; other recipients need `confirm=true`.
+1. Most changes return a preview until `confirm=true`. `automate_email_report` is different: with no `email_to` it emails the user at once; one other address per call needs `confirm=true`. Schedules email only people in the workspace (`user_ids` or `send_to_all_users`).
 2. **Emails reach real people.** Show every address, the brand and the period before sending. Never guess an address.
 3. `reports_run_schedule` with `send_email=true` emails everyone on the schedule.
 4. **A board link is public.** Anyone who has it can see the last 7 days without signing in. Say so before sharing. `rotate=true` replaces the link, and the old one stops working.
