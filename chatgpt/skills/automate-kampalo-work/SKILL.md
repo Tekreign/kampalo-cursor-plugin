@@ -31,7 +31,7 @@ Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta ca
 3. **Say when money is involved.** Enabling a campaign starts spending. Budgets in `meta_update_*` are in the currency's minor units (cents).
 4. **Warn before permanent deletes.** Say what will be lost, and delete only what the user named.
 5. **Billing only when asked.** State the price first. `billing_change_plan` and `billing_set_addons` charge the saved card.
-6. **Auto-approval is the user's call.** Do not set an agent's `auto_approve` fields, or turn agents on, unless the user asks for it.
+6. **Auto-approval is set only in the Kampalo app.** `agents_update_policy` cannot turn it on; if the user wants it, tell them where to find it in the app. Do not turn agents on unless the user asks.
 7. **Never ask for passwords, API keys or tokens in chat.** Send the user to Kampalo's settings to add a person or a key.
 8. **Do not invent thresholds.** Ask for the ROAS, CPA or spend limit if the user gave none.
 9. **Roles and plans apply.** Alert and ROAS rules need an admin. Pauses, budget changes, ads alerts, ROAS rules and agents need Pro or Agency. Show the error text when a user is not allowed.

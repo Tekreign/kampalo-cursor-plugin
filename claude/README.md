@@ -1,6 +1,6 @@
 # Kampalo for Claude
 
-Ask Claude about your marketing in [Kampalo](https://kampalo.com): Google Ads, Meta Ads, TikTok, GA4, SEO, Shopify, Facebook Page, Instagram and leads. Claude can also make changes for you, such as pausing a campaign, changing a budget, messaging a lead or scheduling a report. Claude shows each change and makes it only after you confirm, except for the few listed under "What happens at once" below. A ROAS rule or follow-up sequence you turn on then acts by itself, as described below.
+Ask Claude about your marketing in [Kampalo](https://kampalo.com): Google Ads, Meta Ads, TikTok, GA4, SEO, Shopify, Facebook Page, Instagram and leads. Claude can also make changes for you, such as pausing a campaign, changing a budget, messaging a lead or scheduling a report. Claude shows each change and makes it only after you confirm, except for the few listed under "What happens at once" below. Some features you turn on, such as ROAS rules, follow-up sequences and report schedules, then act by themselves, as listed below.
 
 ![Kampalo](assets/logo.svg)
 
@@ -49,7 +49,12 @@ The plugin contains nine skills and one remote MCP server, `https://be.kampalo.c
 
 - **Reads** mostly return marketing data Kampalo has already synced for your account.
 - **Changes** are sent from Kampalo to the platform concerned, such as Google Ads, Meta, WhatsApp, your mailbox or WordPress.
-- Kampalo stores what you ask it to keep, such as leads, rules, reports and the messages you send, in your Kampalo account. Lead data also goes to a webhook or Google Sheet only if you set one up.
+
+## What Kampalo keeps and shares
+
+- **Kept in your Kampalo account:** the data synced from the platforms you connect; what you create, such as leads, rules, reports, boards and the messages you send; your Kai chats; and a log of each tool call (the tool's name, the AI app, the time, how long it took and whether it worked). The log does not keep what you asked or what came back.
+- **Leads are deleted after 24 months** by default. You can change that in lead settings, or set 0 to keep them until you delete them.
+- **Lead data leaves Kampalo only where you send it:** a webhook or Google Sheet you set up, a message you send, or lead stages sent to Meta or Google Ads as conversions when you turn that on in lead settings (it is off by default). The conversion events tool sends the events you give it to Meta.
 - Access uses OAuth and is limited to your Kampalo account and your role's permissions.
 
 ## What needs your confirm
@@ -65,11 +70,18 @@ These run as soon as you ask, without a second confirmation:
 - Proposing a pause or budget change. A proposal changes nothing until you confirm it.
 - Dismissing a proposal.
 - Emailing a report to yourself.
+- Asking Kai a question. Kai only reads, but each question uses Kai tokens and the chat is saved.
 
 ### What runs by itself after you turn it on
 
-- **A live ROAS rule** pauses a campaign when its ROAS stays under your threshold, without asking each time. It has a cooldown and a daily cap.
-- **An active follow-up sequence** messages new leads from your lead forms or chats on a schedule. It stops when they reply or their stage changes, and it never messages someone who opted out.
+Each of these is off until you (or someone on your team) turns it on, and then acts without asking each time:
+
+- **A live ROAS rule** pauses a campaign when its ROAS stays under your threshold. It has a cooldown and a daily cap.
+- **An active follow-up sequence** messages new leads from your lead forms or chats on a schedule. It never messages someone who opted out, and by default it stops when they reply or their stage changes.
+- **A report schedule** emails the report on its schedule to the people chosen for it.
+- **Comment auto-moderation** hides or flags comments on your Facebook Page and Instagram that score as toxic. With auto-hide off, it only flags them.
+- **Kampalo agents** look at your accounts on a schedule and propose changes for you to approve. In the Kampalo app an admin can also let small pauses and budget changes go live without approval, within set limits; Claude cannot turn that on.
+- **Lead conversions** send lead stages to Meta or Google Ads when that is turned on in lead settings.
 
 ## What the tools can do in your name
 
@@ -80,23 +92,23 @@ These run as soon as you ask, without a second confirmation:
   - Leads you add or import through Claude are never messaged automatically.
   - Report emails go to you, to one other address per request, to people in your Kampalo workspace, or to the recipients already saved on a schedule in the Kampalo app. Claude never takes a list of addresses to mail.
   - Calendar invites for a meeting with one lead, and test messages to your own Slack.
+  - Conversion events to Meta, and URLs and sitemaps to Google and Bing.
 - **Publish**
   - Create and edit Meta campaigns, ad sets and ads; new ones are always created paused, and turning them on is a separate change.
-  - Pause Google Ads and Meta campaigns, and change campaign budgets.
-  - Reply to Google reviews.
+  - Pause or turn on Google Ads and Meta campaigns (turning one on starts spending), and change campaign budgets.
+  - Reply to Google reviews, and hide Facebook and Instagram comments.
   - Send WordPress drafts and update page titles and descriptions.
-  - Submit sitemaps and URLs to Google and Bing.
   - Share boards by link.
 - **Delete**
-  - Leads, tasks and lead settings.
-  - Meta campaigns, ad sets and ads; Facebook and Instagram comments (or hide them).
-  - Sitemaps, report schedules and templates, boards, and alert and automation rules.
-  - Notifications, mailboxes, and brands and their data.
-  - Team member accounts.
+  - Leads, tasks, branches, lead Sheets, sequences and mailboxes; cancel meetings.
+  - Meta campaigns, ad sets and ads; Facebook and Instagram comments.
+  - Report schedules and templates, boards and share links, budgets, Kai chats, notifications, agent memory, and alert and automation rules.
+  - Sitemaps, competitor sites, AI visibility prompts, tracked backlinks and Clarity projects.
+  - Brands and their data, and team member accounts.
 - **Pay:** Claude never charges a card. Starting a plan, buying Kai tokens or adding a card returns a Stripe link that you open and pay yourself. Claude can cancel a plan at the end of the paid period.
 - **Change access**
   - Add, edit or remove team members, and change their roles and which brands, ad accounts and campaigns they see.
-  - Connect or disconnect Google, Meta, Shopify and other platforms, optionally deleting their data.
+  - Connect or disconnect Google, Meta, Shopify, WhatsApp, Slack, WordPress, calendars, Bing, BigQuery and AI keys, optionally deleting their data.
   - Disconnect AI apps from your Kampalo account.
 
 ## Privacy and support

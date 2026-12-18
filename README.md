@@ -2,7 +2,7 @@
 
 [![Kampalo MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.kampalo/kampalo/badges/score.svg)](https://glama.ai/mcp/connectors/com.kampalo/kampalo)
 
-Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes after you confirm them; ROAS rules and follow-up sequences you turn on then act by themselves (see below).
+Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes after you confirm them; some features you turn on, such as ROAS rules, follow-up sequences and report schedules, then act by themselves (see below).
 
 The server has over 500 tools, covering almost everything a person can do in the Kampalo app. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
 
@@ -75,6 +75,13 @@ The extension connects with `?toolsets=router`, which lists three tools (find, r
 
 Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`, `chatgpt/` and `perplexity/` and rebuilds the ZIPs in `dist/`. Raise the version in every plugin manifest when you release. `server.json` describes the hosted server, so raise it only when that listing changes, then publish it to the MCP Registry.
 
+## What Kampalo keeps and shares
+
+- **Kept in your Kampalo account:** the data synced from the platforms you connect; what you create, such as leads, rules, reports, boards and the messages you send; your Kai chats; and a log of each tool call (the tool's name, the AI app, the time, how long it took and whether it worked). The log does not keep what you asked or what came back.
+- **Leads are deleted after 24 months** by default. You can change that in lead settings, or set 0 to keep them until you delete them.
+- **Lead data leaves Kampalo only where you send it:** a webhook or Google Sheet you set up, a message you send, or lead stages sent to Meta or Google Ads as conversions when you turn that on in lead settings (it is off by default). The conversion events tool sends the events you give it to Meta.
+- Access uses OAuth and is limited to your Kampalo account and your role's permissions.
+
 ## What needs your confirm
 
 Most changes first return a preview. Nothing happens until your AI app calls the tool again with your confirmation.
@@ -88,38 +95,45 @@ These run as soon as you ask, without a second confirmation:
 - Proposing a pause or budget change. A proposal changes nothing until you confirm it.
 - Dismissing a proposal.
 - Emailing a report to yourself.
+- Asking Kai a question. Kai only reads, but each question uses Kai tokens and the chat is saved.
 
 ### What runs by itself after you turn it on
 
-- **A live ROAS rule** pauses a campaign when its ROAS stays under your threshold, without asking each time. It has a cooldown and a daily cap.
-- **An active follow-up sequence** messages new leads from your lead forms or chats on a schedule. It stops when they reply or their stage changes, and it never messages someone who opted out.
+Each of these is off until you (or someone on your team) turns it on, and then acts without asking each time:
+
+- **A live ROAS rule** pauses a campaign when its ROAS stays under your threshold. It has a cooldown and a daily cap.
+- **An active follow-up sequence** messages new leads from your lead forms or chats on a schedule. It never messages someone who opted out, and by default it stops when they reply or their stage changes.
+- **A report schedule** emails the report on its schedule to the people chosen for it.
+- **Comment auto-moderation** hides or flags comments on your Facebook Page and Instagram that score as toxic. With auto-hide off, it only flags them.
+- **Kampalo agents** look at your accounts on a schedule and propose changes for you to approve. In the Kampalo app an admin can also let small pauses and budget changes go live without approval, within set limits; your AI app cannot turn that on.
+- **Lead conversions** send lead stages to Meta or Google Ads when that is turned on in lead settings.
 
 ## What the tools can do in your name
 
 - **Send**
   - An email to one lead at a time, from your own connected Gmail or Outlook, so they see it is from you.
   - WhatsApp, Messenger and Instagram messages only to a lead who messaged you on that channel first.
-  - An AI app cannot message, invite or enroll a lead who opted out.
-  - Leads you add or import through an AI app are never messaged automatically.
-  - Report emails go to you, to one other address per request, to people in your Kampalo workspace, or to the recipients already saved on a schedule in the Kampalo app. Kampalo never takes a list of addresses to mail.
+  - Your AI app cannot message, invite or enroll a lead who opted out.
+  - Leads you add or import through your AI app are never messaged automatically.
+  - Report emails go to you, to one other address per request, to people in your Kampalo workspace, or to the recipients already saved on a schedule in the Kampalo app. Your AI app never takes a list of addresses to mail.
   - Calendar invites for a meeting with one lead, and test messages to your own Slack.
+  - Conversion events to Meta, and URLs and sitemaps to Google and Bing.
 - **Publish**
   - Create and edit Meta campaigns, ad sets and ads; new ones are always created paused, and turning them on is a separate change.
-  - Pause Google Ads and Meta campaigns, and change campaign budgets.
-  - Reply to Google reviews.
+  - Pause or turn on Google Ads and Meta campaigns (turning one on starts spending), and change campaign budgets.
+  - Reply to Google reviews, and hide Facebook and Instagram comments.
   - Send WordPress drafts and update page titles and descriptions.
-  - Submit sitemaps and URLs to Google and Bing.
   - Share boards by link.
 - **Delete**
-  - Leads, tasks and lead settings.
-  - Meta campaigns, ad sets and ads; Facebook and Instagram comments (or hide them).
-  - Sitemaps, report schedules and templates, boards, and alert and automation rules.
-  - Notifications, mailboxes, and brands and their data.
-  - Team member accounts.
-- **Pay:** Kampalo never charges a card. Starting a plan, buying Kai tokens or adding a card returns a Stripe link that you open and pay yourself. Your AI app can cancel a plan at the end of the paid period.
+  - Leads, tasks, branches, lead Sheets, sequences and mailboxes; cancel meetings.
+  - Meta campaigns, ad sets and ads; Facebook and Instagram comments.
+  - Report schedules and templates, boards and share links, budgets, Kai chats, notifications, agent memory, and alert and automation rules.
+  - Sitemaps, competitor sites, AI visibility prompts, tracked backlinks and Clarity projects.
+  - Brands and their data, and team member accounts.
+- **Pay:** Your AI app never charges a card. Starting a plan, buying Kai tokens or adding a card returns a Stripe link that you open and pay yourself. Your AI app can cancel a plan at the end of the paid period.
 - **Change access**
   - Add, edit or remove team members, and change their roles and which brands, ad accounts and campaigns they see.
-  - Connect or disconnect Google, Meta, Shopify and other platforms, optionally deleting their data.
+  - Connect or disconnect Google, Meta, Shopify, WhatsApp, Slack, WordPress, calendars, Bing, BigQuery and AI keys, optionally deleting their data.
   - Disconnect AI apps from your Kampalo account.
 
 ## Network and credentials
@@ -144,7 +158,8 @@ The plugin talks only to that MCP host. It does not read local `.env` / SSH keys
 ## Safety
 
 - Pause and budget proposals change nothing live until `automate_confirm_action` with `confirm=true`. Budget proposals are limited to 20% up or down.
-- Other changes return a preview until they are called with `confirm=true`. Ads and SEO alert rules are saved at once.
+- Other changes return a preview until they are called with `confirm=true`. The exceptions are listed under "What happens at once" above.
+- Agent auto-approve can be turned on only in the Kampalo app, not over MCP.
 - ROAS rules go live only with `confirm_live=true`.
 - View-only users cannot confirm changes, and rules need an admin.
 
