@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.kampalo/kampalo",
   "title": "Kampalo",
-  "description": "Ads, GA4, SEO, Shopify and leads data, agents, alerts and reports, with changes you confirm.",
+  "description": "Ads, GA4, SEO, Shopify and leads data, agents, alerts and reports. Most changes need your confirm.",
   "version": "0.5.0",
   "websiteUrl": "https://kampalo.com/kai/mcp",
   "repository": {

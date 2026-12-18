@@ -1,6 +1,6 @@
 {
   "name": "kampalo",
-  "description": "Kampalo marketing workspace for Claude: ads, SEO, GA4, Shopify and leads data, agents and reports, with changes you confirm, over Kampalo's hosted MCP server.",
+  "description": "Kampalo marketing workspace for Claude: ads, SEO, GA4, Shopify and leads data, agents and reports over Kampalo's hosted MCP server. Most changes need your confirm; the README lists what runs at once or by itself.",
   "owner": {
     "name": "Kampalo",
     "url": "https://kampalo.com"
@@ -9,7 +9,8 @@
     {
       "name": "kampalo",
       "source": "./claude",
-      "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets only after you confirm.",
+      "version": "0.6.9",
+      "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo.",
       "category": "integrations",
       "tags": [
         "marketing",

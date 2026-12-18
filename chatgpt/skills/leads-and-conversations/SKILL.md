@@ -30,7 +30,7 @@ If a tool named here is not in your tool list, run it by name through `kampalo_r
 
 ## Rules
 
-1. Every change returns a preview until you pass `confirm=true`. Show it and wait for a yes.
+1. Every leads and messaging change returns a preview until you pass `confirm=true`. Show it and wait for a yes.
 2. **Messages reach real people.** Show the recipient, channel and exact text before sending. Never send to several leads from one approval unless the user approved that list.
 3. People added with `leads_create` or `leads_import` are never messaged automatically. A lead who opted out cannot be messaged. WhatsApp, Messenger and Instagram reach only a lead who wrote to you on that channel first; email goes from the user's own mailbox.
 4. WhatsApp may need an approved template. `conversations_get_lead` says what can be sent now.
