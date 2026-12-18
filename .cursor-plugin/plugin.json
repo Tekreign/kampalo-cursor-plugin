@@ -1,11 +1,11 @@
 {
   "name": "kampalo",
   "displayName": "Kampalo",
-  "version": "0.6.11",
+  "version": "0.6.12",
   "minClientVersions": {
     "cursor": "3.13.0"
   },
-  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo.",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo. Tools can send messages and reports, publish ads, delete data and change team access; the README lists each.",
   "author": {
     "name": "Kampalo",
     "url": "https://kampalo.com"

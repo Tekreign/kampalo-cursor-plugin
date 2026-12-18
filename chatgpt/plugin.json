@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kampalo",
-  "version": "0.6.11",
-  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo.",
+  "version": "0.6.12",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo. Tools can send messages and reports, publish ads, delete data and change team access; the README lists each.",
   "author": {
     "name": "Kampalo",
     "email": "connect@tekreign.com",

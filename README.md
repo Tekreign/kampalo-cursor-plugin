@@ -79,7 +79,7 @@ Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`
 
 - **Kept in your Kampalo account:** the data synced from the platforms you connect; what you create, such as leads, rules, reports, boards and the messages you send; your Kai chats; and a log of each tool call (the tool's name, the AI app, the time, how long it took and whether it worked). The log does not keep what you asked or what came back.
 - **Leads are deleted after 24 months** by default. You can change that in lead settings, or set 0 to keep them until you delete them.
-- **Lead data leaves Kampalo only where you send it:** a webhook or Google Sheet you set up, a message you send, or lead stages sent to Meta or Google Ads as conversions when you turn that on in lead settings (it is off by default). The conversion events tool sends the events you give it to Meta.
+- **Lead data leaves Kampalo only where you send it:** a webhook or Google Sheet you set up, a message you send, or lead stages sent to Meta or Google Ads as conversions when you turn that on in lead settings (it is off by default).
 - Access uses OAuth and is limited to your Kampalo account and your role's permissions.
 
 ## What needs your confirm
@@ -110,18 +110,24 @@ Each of these is off until you (or someone on your team) turns it on, and then a
 
 ## What the tools can do in your name
 
+This list covers every tool on the server, including tools left out of the default list that your AI app can still run by name or through `kampalo_run_write_tool`.
+
 - **Send**
-  - An email to one lead at a time, from your own connected Gmail or Outlook, so they see it is from you.
-  - WhatsApp, Messenger and Instagram messages only to a lead who messaged you on that channel first.
-  - Your AI app cannot message, invite or enroll a lead who opted out.
-  - Leads you add or import through your AI app are never messaged automatically.
-  - Report emails go to you, to one other address per request, to people in your Kampalo workspace, or to the recipients already saved on a schedule in the Kampalo app. Your AI app never takes a list of addresses to mail.
-  - Calendar invites for a meeting with one lead, and test messages to your own Slack.
-  - Conversion events to Meta, and URLs and sitemaps to Google and Bing.
+  - An email to one lead per call, from your own connected Gmail or Outlook, so they see it is from you.
+  - WhatsApp, Messenger and Instagram messages, one lead per call, only to a lead who messaged you on that channel first.
+  - No tool takes a list of email addresses or phone numbers. Your AI app adds leads one per call, and importing a CSV of leads is only in the Kampalo app.
+  - Your AI app cannot message, invite or enroll a lead who opted out. Leads added through your AI app are never messaged automatically.
+  - Create, edit and turn on follow-up sequences. An active sequence messages new leads from your lead forms and chats on its schedule, and skips anyone who opted out.
+  - Report emails go to you, to one other address per request, or to people in your Kampalo workspace. Running a saved schedule now emails the recipients already saved on it.
+  - A calendar invite for a meeting with one lead. Cancelling a meeting emails the guest.
+  - A test message to your own Slack.
+  - Lead data to a Google Sheet or a webhook address you set, and lead stages to Meta or Google Ads as conversions when you turn that on.
+  - Page addresses and sitemaps to Google and Bing for indexing.
 - **Publish**
-  - Create and edit Meta campaigns, ad sets and ads; new ones are always created paused, and turning them on is a separate change.
+  - Create and edit Meta campaigns, ad sets and ads. New ones are always created paused, and turning them on is a separate change. Create Meta pixels.
   - Pause or turn on Google Ads and Meta campaigns (turning one on starts spending), and change campaign budgets.
-  - Reply to Google reviews, and hide Facebook and Instagram comments.
+  - Approve a change proposed by a Kampalo agent or rule, which then goes live, and undo an applied pause or budget change.
+  - Reply to Google reviews; hide Facebook and Instagram comments; set up and run comment auto-moderation.
   - Send WordPress drafts and update page titles and descriptions.
   - Share boards by link.
 - **Delete**
@@ -132,12 +138,16 @@ Each of these is off until you (or someone on your team) turns it on, and then a
   - Brands and their data, and team member accounts.
 - **Pay:** Your AI app never charges a card. Starting a plan, buying Kai tokens or adding a card returns a Stripe link that you open and pay yourself. Your AI app can cancel a plan at the end of the paid period.
 - **Change access**
-  - Add, edit or remove team members, and change their roles and which brands, ad accounts and campaigns they see.
-  - Connect or disconnect Google, Meta, Shopify, WhatsApp, Slack, WordPress, calendars, Bing, BigQuery and AI keys, optionally deleting their data.
+  - Add team members with a first password, edit or remove them, and change their roles and which brands, ad accounts and campaigns they see.
+  - Add ad accounts and campaigns to a brand.
+  - Connect or disconnect Google, Meta, Shopify, WhatsApp, Slack, WordPress, calendars, mailboxes, Bing, BigQuery and AI keys, optionally deleting their data.
+  - Replace the Google lead webhook key or the outbound webhook secret, which stops whatever still uses the old one.
+  - Change agent limits, such as the largest budget change they may propose. Letting agents act without approval can only be turned on in the Kampalo app.
   - Disconnect AI apps from your Kampalo account.
 
 ## Changes
 
+- **0.6.12:** no tool takes a list of email addresses or phone numbers: lead import and Meta conversion events are no longer tools, and leads are added one per call. The list above now names every tool that sends, publishes, deletes, pays or changes access, including tools outside the default list.
 - **0.6.11:** this list of changes.
 - **0.6.10:** the automation skill says what billing really does: no tool charges a card, and paying always happens on a Stripe page you open yourself.
 - **0.6.9:** the plugin descriptions no longer say every change waits for your confirm.
