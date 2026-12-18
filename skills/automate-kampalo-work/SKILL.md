@@ -11,7 +11,7 @@ If Kampalo isn't connected, ask the user to connect it and sign in. If a tool re
 
 The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
 
-If only `kampalo_find_tools`, `kampalo_run_read_tool` and `kampalo_run_write_tool` are listed, run every tool named here through them.
+If a tool named here is not in your tool list, run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.
 
 Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta campaigns), `client-reports` (reports, schedules, boards), `workspace-setup` (connections, brands, team, monthly targets), `leads-and-conversations` (leads and messages).
 

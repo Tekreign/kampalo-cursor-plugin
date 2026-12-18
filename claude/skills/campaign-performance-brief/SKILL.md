@@ -18,7 +18,7 @@ Tool names and parameters: [tools.md](tools.md)
 1. The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`.
 2. Pass `client_id` only when the user names a brand. Find it with `brands_list`. Otherwise omit it to use the active brand.
 3. Limit the period **only if the user asked for a range**. Each tool's schema says how it takes the period: they differ.
-4. If only `kampalo_find_tools`, `kampalo_run_read_tool` and `kampalo_run_write_tool` are listed, run every tool named here through them.
+4. If a tool named here is not in your tool list, run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.
 
 ## Workflow
 

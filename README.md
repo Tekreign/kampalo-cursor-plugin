@@ -65,7 +65,7 @@ gemini extensions install https://github.com/Tekreign/kampalo-cursor-plugin
 
 Already installed? Run `gemini extensions update kampalo`. Gemini asks you to sign in to Kampalo on first use.
 
-The extension connects with `?toolsets=router`, which lists three tools (find, run a read tool, run a write tool) instead of all 500+, so the tool list stays inside Gemini's limits.
+The extension connects with `?toolsets=router`, which lists three tools (find, run a read tool, run a write tool) instead of the full list, so the tool list stays inside Gemini's limits.
 
 ## ChatGPT and Perplexity
 

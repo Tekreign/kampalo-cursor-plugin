@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kampalo",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets only after you confirm.",
   "author": {
     "name": "Kampalo",
