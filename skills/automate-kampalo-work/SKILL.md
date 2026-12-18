@@ -1,6 +1,6 @@
 ---
 name: automate-kampalo-work
-description: Make changes through Kampalo with the user's confirmation. Use when the user asks to pause or enable a campaign, change a campaign budget, set alerts or ROAS rules, run Kampalo agents, approve or undo what agents propose, or change the Kampalo plan.
+description: Make changes through Kampalo, most of them only after the user confirms. Use when the user asks to pause or enable a campaign, change a campaign budget, set alerts or ROAS rules, run Kampalo agents, approve or undo what agents propose, or start or cancel the Kampalo plan.
 ---
 
 # Automate Kampalo work
@@ -30,7 +30,7 @@ Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta ca
 2. **Prefer proposals for campaigns.** Use `automate_propose_pause` and `automate_propose_budget` (at most 20% up or down). Use direct tools such as `campaigns_set_status` or `meta_update_campaign` only when the user asks for something a proposal cannot do.
 3. **Say when money is involved.** Enabling a campaign starts spending. Budgets in `meta_update_*` are in the currency's minor units (cents).
 4. **Warn before permanent deletes.** Say what will be lost, and delete only what the user named.
-5. **Billing only when asked.** State the price first. `billing_change_plan` and `billing_set_addons` charge the saved card.
+5. **Billing only when asked.** State the price first. No tool charges a card: `billing_subscribe`, `billing_buy_kai_tokens` and `billing_add_card` return a Stripe link the user opens and pays there. `billing_cancel` ends the plan at the end of the paid period.
 6. **Auto-approval is set only in the Kampalo app.** `agents_update_policy` cannot turn it on; if the user wants it, tell them where to find it in the app. Do not turn agents on unless the user asks.
 7. **Never ask for passwords, API keys or tokens in chat.** Send the user to Kampalo's settings to add a person or a key.
 8. **Do not invent thresholds.** Ask for the ROAS, CPA or spend limit if the user gave none.

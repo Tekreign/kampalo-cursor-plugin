@@ -1,7 +1,7 @@
 {
   "name": "kampalo",
   "displayName": "Kampalo",
-  "version": "0.6.9",
+  "version": "0.6.10",
   "minClientVersions": {
     "cursor": "3.13.0"
   },
