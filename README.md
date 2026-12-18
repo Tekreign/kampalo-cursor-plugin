@@ -136,6 +136,14 @@ Each of these is off until you (or someone on your team) turns it on, and then a
   - Connect or disconnect Google, Meta, Shopify, WhatsApp, Slack, WordPress, calendars, Bing, BigQuery and AI keys, optionally deleting their data.
   - Disconnect AI apps from your Kampalo account.
 
+## Changes
+
+- **0.6.11:** this list of changes.
+- **0.6.10:** the automation skill says what billing really does: no tool charges a card, and paying always happens on a Stripe page you open yourself.
+- **0.6.9:** the plugin descriptions no longer say every change waits for your confirm.
+- **0.6.6:** this README lists what Kampalo keeps and shares, what happens at once, and what runs by itself after you turn it on. Agent auto-approve can be turned on only in the Kampalo app.
+- **0.6.5:** new Meta campaigns, ad sets and ads are always created paused; deleting a rule needs your confirm; invitations are never sent to a lead who opted out.
+
 ## Network and credentials
 
 | What | Value |
