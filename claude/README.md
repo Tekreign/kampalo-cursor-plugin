@@ -1,6 +1,6 @@
 # Kampalo for Claude
 
-Ask Claude about your marketing in [Kampalo](https://kampalo.com): Google Ads, Meta Ads, TikTok, GA4, SEO, Shopify, Facebook Page, Instagram and leads. Claude can also make changes for you, such as pausing a campaign, changing a budget, messaging a lead or scheduling a report. Campaign, budget and messaging changes only run after you confirm.
+Ask Claude about your marketing in [Kampalo](https://kampalo.com): Google Ads, Meta Ads, TikTok, GA4, SEO, Shopify, Facebook Page, Instagram and leads. Claude can also make changes for you, such as pausing a campaign, changing a budget, messaging a lead or scheduling a report. Claude shows each change and makes it only after you confirm, except for the few listed under "What happens at once" below. A ROAS rule or follow-up sequence you turn on then acts by itself, as described below.
 
 ![Kampalo](assets/logo.svg)
 
@@ -45,27 +45,44 @@ To disconnect, remove the Kampalo connector in Claude's settings.
 
 ## What the plugin connects to
 
-The plugin contains nine skills and one remote MCP server, `https://be.kampalo.com/mcp`, run by Kampalo. It runs no local code and sends data nowhere else.
+The plugin contains nine skills and one remote MCP server, `https://be.kampalo.com/mcp`, run by Kampalo. It runs no code on your computer.
 
 - **Reads** mostly return marketing data Kampalo has already synced for your account.
-- **Changes** are sent from Kampalo to the platform concerned, such as Google Ads, Meta or WhatsApp. Claude shows a proposal or preview first and applies it when you confirm. Alert rules are saved in Kampalo as soon as you ask for them.
+- **Changes** are sent from Kampalo to the platform concerned, such as Google Ads, Meta, WhatsApp, your mailbox or WordPress.
+- Kampalo stores what you ask it to keep, such as leads, rules, reports and the messages you send, in your Kampalo account. Lead data also goes to a webhook or Google Sheet only if you set one up.
 - Access uses OAuth and is limited to your Kampalo account and your role's permissions.
 
-## What the tools can do in your name
+## What needs your confirm
 
-Every tool below changes something only when you confirm it. Your role and plan limits still apply.
+Most changes first return a preview. Nothing happens until Claude calls the tool again with your confirmation.
+
+### What happens at once
+
+These run as soon as you ask, without a second confirmation:
+
+- Saving or editing an ads or SEO alert rule. Alerts only notify you.
+- Saving a ROAS pause rule. It is saved switched off and in dry run; turning it live needs your confirmation.
+- Proposing a pause or budget change. A proposal changes nothing until you confirm it.
+- Dismissing a proposal.
+- Emailing a report to yourself.
+
+### What runs by itself after you turn it on
+
+- **A live ROAS rule** pauses a campaign when its ROAS stays under your threshold, without asking each time. It has a cooldown and a daily cap.
+- **An active follow-up sequence** messages new leads from your lead forms or chats on a schedule. It stops when they reply or their stage changes, and it never messages someone who opted out.
+
+## What the tools can do in your name
 
 - **Send**
   - An email to one lead at a time, from your own connected Gmail or Outlook, so they see it is from you.
   - WhatsApp, Messenger and Instagram messages only to a lead who messaged you on that channel first.
-  - Nothing goes to a lead who opted out.
-  - Follow-up sequences you turn on message leads who came from your lead forms or wrote to you, and stop when they reply or opt out.
+  - Claude cannot message, invite or enroll a lead who opted out.
   - Leads you add or import through Claude are never messaged automatically.
-  - Report emails go to you, to one other address per request, or to people in your Kampalo workspace. Claude never takes a list of addresses to mail.
+  - Report emails go to you, to one other address per request, to people in your Kampalo workspace, or to the recipients already saved on a schedule in the Kampalo app. Claude never takes a list of addresses to mail.
   - Calendar invites for a meeting with one lead, and test messages to your own Slack.
 - **Publish**
-  - Create, edit, activate and pause Meta campaigns, ad sets and ads; new ones are created paused.
-  - Pause Google Ads campaigns and change campaign budgets.
+  - Create and edit Meta campaigns, ad sets and ads; new ones are always created paused, and turning them on is a separate change.
+  - Pause Google Ads and Meta campaigns, and change campaign budgets.
   - Reply to Google reviews.
   - Send WordPress drafts and update page titles and descriptions.
   - Submit sitemaps and URLs to Google and Bing.

@@ -1,6 +1,6 @@
 ---
 name: automate-kampalo-work
-description: Make changes through Kampalo, always with the user's confirmation. Use when the user asks to pause or enable a campaign, change a campaign budget, set alerts or ROAS rules, run Kampalo agents, approve or undo what agents propose, or change the Kampalo plan.
+description: Make changes through Kampalo with the user's confirmation. Use when the user asks to pause or enable a campaign, change a campaign budget, set alerts or ROAS rules, run Kampalo agents, approve or undo what agents propose, or change the Kampalo plan.
 ---
 
 # Automate Kampalo work
@@ -21,7 +21,7 @@ Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta ca
 | --- | --- |
 | Pause or budget proposal | `automate_propose_pause` or `automate_propose_budget` saves a proposal and changes nothing live. `automate_confirm_action` with `confirm=true` applies it. |
 | ROAS rule | Saved as a dry run and switched off. Going live needs `confirm_live=true`. |
-| Ads and SEO alert rules | Saved or deleted at once, with no preview. Make sure the user asked for that exact rule. |
+| Ads and SEO alert rules | Saved at once, with no preview. Make sure the user asked for that exact rule. Deleting any rule needs `confirm=true`. |
 | Every other change | Without `confirm=true` the tool returns a preview and changes nothing. Show the preview, get a yes, then call again with `confirm=true`. |
 
 ## Rules

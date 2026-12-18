@@ -2,7 +2,7 @@
 
 [![Kampalo MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.kampalo/kampalo/badges/score.svg)](https://glama.ai/mcp/connectors/com.kampalo/kampalo)
 
-Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes in Kampalo after you confirm them.
+Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes after you confirm them; ROAS rules and follow-up sequences you turn on then act by themselves (see below).
 
 The server has over 500 tools, covering almost everything a person can do in the Kampalo app. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
 
@@ -75,21 +75,37 @@ The extension connects with `?toolsets=router`, which lists three tools (find, r
 
 Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`, `chatgpt/` and `perplexity/` and rebuilds the ZIPs in `dist/`. Raise the version in every plugin manifest when you release. `server.json` describes the hosted server, so raise it only when that listing changes, then publish it to the MCP Registry.
 
-## What the tools can do in your name
+## What needs your confirm
 
-Every tool below changes something only when you confirm it. Your role and plan limits still apply.
+Most changes first return a preview. Nothing happens until your AI app calls the tool again with your confirmation.
+
+### What happens at once
+
+These run as soon as you ask, without a second confirmation:
+
+- Saving or editing an ads or SEO alert rule. Alerts only notify you.
+- Saving a ROAS pause rule. It is saved switched off and in dry run; turning it live needs your confirmation.
+- Proposing a pause or budget change. A proposal changes nothing until you confirm it.
+- Dismissing a proposal.
+- Emailing a report to yourself.
+
+### What runs by itself after you turn it on
+
+- **A live ROAS rule** pauses a campaign when its ROAS stays under your threshold, without asking each time. It has a cooldown and a daily cap.
+- **An active follow-up sequence** messages new leads from your lead forms or chats on a schedule. It stops when they reply or their stage changes, and it never messages someone who opted out.
+
+## What the tools can do in your name
 
 - **Send**
   - An email to one lead at a time, from your own connected Gmail or Outlook, so they see it is from you.
   - WhatsApp, Messenger and Instagram messages only to a lead who messaged you on that channel first.
-  - Nothing goes to a lead who opted out.
-  - Follow-up sequences you turn on message leads who came from your lead forms or wrote to you, and stop when they reply or opt out.
+  - An AI app cannot message, invite or enroll a lead who opted out.
   - Leads you add or import through an AI app are never messaged automatically.
-  - Report emails go to you, to one other address per request, or to people in your Kampalo workspace. Kampalo never takes a list of addresses to mail.
+  - Report emails go to you, to one other address per request, to people in your Kampalo workspace, or to the recipients already saved on a schedule in the Kampalo app. Kampalo never takes a list of addresses to mail.
   - Calendar invites for a meeting with one lead, and test messages to your own Slack.
 - **Publish**
-  - Create, edit, activate and pause Meta campaigns, ad sets and ads; new ones are created paused.
-  - Pause Google Ads campaigns and change campaign budgets.
+  - Create and edit Meta campaigns, ad sets and ads; new ones are always created paused, and turning them on is a separate change.
+  - Pause Google Ads and Meta campaigns, and change campaign budgets.
   - Reply to Google reviews.
   - Send WordPress drafts and update page titles and descriptions.
   - Submit sitemaps and URLs to Google and Bing.

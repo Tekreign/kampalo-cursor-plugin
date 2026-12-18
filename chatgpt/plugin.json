@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kampalo",
-  "version": "0.6.4",
-  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets only after you confirm.",
+  "version": "0.6.5",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through ROAS rules you turn on.",
   "author": {
     "name": "Kampalo",
     "email": "connect@tekreign.com",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Kampalo",
         "shortDescription": "Ads & analytics for marketers",
-        "longDescription": "Kampalo brings your marketing data into ChatGPT. Ask how your Google Ads, Meta Ads and TikTok campaigns are doing, compare ROAS across platforms, check GA4 traffic and checkout funnels, review Search Console rankings, competitors and AI visibility, see Shopify sales and profit, and work your leads inbox.\n\nKampalo can also act on what it finds: pause campaigns, change budgets, build Meta campaigns, set alerts and ROAS rules, message leads, schedule reports and run Kampalo agents, within the permissions of your role. Campaign, budget and messaging changes only run after you confirm them.\n\nKampalo only uses the Google, Meta, TikTok, Shopify and other accounts you have connected in Kampalo. Requires a Kampalo Solo, Pro or Agency plan; pauses, budget changes, ads alerts, ROAS rules and agents need Pro or Agency.",
+        "longDescription": "Kampalo brings your marketing data into ChatGPT. Ask how your Google Ads, Meta Ads and TikTok campaigns are doing, compare ROAS across platforms, check GA4 traffic and checkout funnels, review Search Console rankings, competitors and AI visibility, see Shopify sales and profit, and work your leads inbox.\n\nKampalo can also act on what it finds: pause campaigns, change budgets, build Meta campaigns, set alerts and ROAS rules, message leads, schedule reports and run Kampalo agents, within the permissions of your role. Each change runs after you confirm it; a ROAS rule or follow-up sequence you turn on then acts by itself.\n\nKampalo only uses the Google, Meta, TikTok, Shopify and other accounts you have connected in Kampalo. Requires a Kampalo Solo, Pro or Agency plan; pauses, budget changes, ads alerts, ROAS rules and agents need Pro or Agency.",
         "developerName": "Kampalo",
         "category": "Business",
         "capabilities": [
