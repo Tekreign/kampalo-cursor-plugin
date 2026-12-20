@@ -2,7 +2,7 @@
 
 Ask OpenClaw about your marketing in [Kampalo](https://kampalo.com): Google Ads, Meta Ads, TikTok, GA4, SEO, Shopify, Facebook Page, Instagram and leads. OpenClaw can also make changes for you, such as pausing a campaign, changing a budget, messaging a lead or scheduling a report. OpenClaw shows each change and makes it only after you confirm, except for the few listed under "What happens at once" below. Some features you turn on, such as ROAS rules, follow-up sequences and report schedules, then act by themselves, as listed below.
 
-![Kampalo](assets/logo.svg)
+![Kampalo](https://raw.githubusercontent.com/Tekreign/kampalo-cursor-plugin/main/assets/logo.svg)
 
 ## What you need
 
