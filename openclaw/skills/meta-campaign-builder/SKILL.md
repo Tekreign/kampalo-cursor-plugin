@@ -22,7 +22,7 @@ Agree on the goal, ad account, countries and audience, daily or total budget, da
 | Ad account and currency | `meta_list_ad_accounts` |
 | Facebook Page | `meta_list_connections`, then `meta_list_pages` |
 | Pixel, and whether it receives events | `meta_list_pixels`, `meta_get_pixel_stats` |
-| What worked before | `creatives_get_analysis`, `meta_get_best_campaigns` |
+| What worked before | `creatives_get_analysis`, `meta_get_top_spend_campaigns` |
 | Existing structure and ads | `meta_list_campaigns`, `meta_list_campaign_adsets`, `meta_list_adset_ads`, `meta_get_campaign_creatives` |
 
 ## Build in order

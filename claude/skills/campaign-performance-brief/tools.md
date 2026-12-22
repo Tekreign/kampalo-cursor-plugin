@@ -28,7 +28,7 @@ The tools marked * take the same optional brand, period and limit arguments. The
 | `meta_get_campaign_breakdown_age_gender`, `_device`, `_hourly`, `_placement`, `_region` | One campaign by audience | see schema |
 | `google_ads_get_fatigue`, `meta_ads_get_fatigue` * | Ads losing effect | |
 | `meta_insights_get_anomalies` * | Unusual changes | |
-| `tiktok_list_connections`, `tiktok_get_analytics`, `tiktok_get_best_ad` | TikTok Ads | see schema |
+| `tiktok_list_connections`, `tiktok_get_analytics`, `tiktok_get_top_spend_ad` | TikTok Ads | see schema |
 | `sa360_get_overall_stats`, `sa360_list_campaigns` | Search Ads 360 | see schema |
 | `creatives_get_analysis` | Creative scores and winning patterns | `days`, `platform` (`all`, `meta`, `tiktok`), `limit` |
 | `budgets_list`, `budgets_get_pacing` | Monthly budgets, pacing and forecast | |
