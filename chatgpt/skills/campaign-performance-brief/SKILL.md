@@ -18,7 +18,7 @@ Tool names and parameters: [tools.md](tools.md)
 1. The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`.
 2. Pass `client_id` only when the user names a brand. Find it with `brands_list`. Otherwise omit it to use the active brand.
 3. Limit the period **only if the user asked for a range**. Each tool's schema says how it takes the period: they differ.
-4. If a tool named here is not in your tool list, run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.
+4. If a tool named here is not in your tool list, it is not available in ChatGPT: say so and point the user to that page in Kampalo.
 
 ## Workflow
 

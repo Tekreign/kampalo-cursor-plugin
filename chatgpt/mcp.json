@@ -3,7 +3,22 @@
   "mcpServers": {
     "kampalo": {
       "type": "streamable-http",
-      "url": "https://be.kampalo.com/mcp"
+      "url": "https://be.kampalo.com/mcp?toolsets=direct",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://be.kampalo.com/oauth/authorize",
+            "tokenUrl": "https://be.kampalo.com/oauth/token",
+            "registrationUrl": "https://be.kampalo.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": ["mcp"],
+            "resource": "https://be.kampalo.com/mcp"
+          }
+        }
+      }
     }
   }
 }

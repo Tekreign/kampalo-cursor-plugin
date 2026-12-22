@@ -11,7 +11,7 @@ If Kampalo isn't connected, ask the user to connect it and sign in. If a tool re
 
 The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
 
-If a tool named here is not in your tool list, run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.
+If a tool named here is not in your tool list, it is not available in ChatGPT: say so and point the user to that page in Kampalo.
 
 Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta campaigns), `client-reports` (reports, schedules, boards), `workspace-setup` (connections, brands, team, monthly targets), `leads-and-conversations` (leads and messages).
 
@@ -30,7 +30,7 @@ Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta ca
 2. **Prefer proposals for campaigns.** Use `automate_propose_pause` and `automate_propose_budget` (at most 20% up or down). Use direct tools such as `campaigns_set_status` or `meta_update_campaign` only when the user asks for something a proposal cannot do.
 3. **Say when money is involved.** Enabling a campaign starts spending. Budgets in `meta_update_*` are in the currency's minor units (cents).
 4. **Warn before permanent deletes.** Say what will be lost, and delete only what the user named.
-5. **Billing only when asked.** State the price first. No tool charges a card: `billing_subscribe`, `billing_buy_kai_tokens` and `billing_add_card` return a Stripe link the user opens and pays there. `billing_cancel` ends the plan at the end of the paid period.
+5. **Billing stays in Kampalo.** No tool here sells, subscribes or charges; plans and payments are managed in Kampalo.
 6. **Auto-approval is set only in the Kampalo app.** `agents_update_policy` cannot turn it on; if the user wants it, tell them where to find it in the app. Do not turn agents on unless the user asks.
 7. **Never ask for passwords, API keys or tokens in chat.** Send the user to Kampalo's settings to add a person or a key.
 8. **Do not invent thresholds.** Ask for the ROAS, CPA or spend limit if the user gave none.

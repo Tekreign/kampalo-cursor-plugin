@@ -10,6 +10,19 @@ foreach ($package in 'claude', 'chatgpt', 'perplexity', 'openclaw') {
     Copy-Item -Recurse (Join-Path $root 'skills') $target
 }
 
+# ChatGPT's directory forbids generic "run any tool" executors and selling plans or credits,
+# so its server URL (?toolsets=direct) lists no router tools and can't call billing_*.
+# Rewrite the skills to match.
+$router = 'run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.'
+$billing = '(?m)^(\d+\. )\*\*Billing only when asked\.\*\*.*$'
+Get-ChildItem -Recurse -Filter SKILL.md (Join-Path $root 'chatgpt\skills') | ForEach-Object {
+    $text = [IO.File]::ReadAllText($_.FullName)
+    $text = $text.Replace($router, 'it is not available in ChatGPT: say so and point the user to that page in Kampalo.')
+    $text = [regex]::Replace($text, $billing, '$1**Billing stays in Kampalo.** No tool here sells, subscribes or charges; plans and payments are managed in Kampalo.')
+    if ($text -match 'kampalo_run_|kampalo_find_tools|billing_') { throw "ChatGPT skill still names a router or billing tool: $($_.FullName)" }
+    [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
+}
+
 New-Item -ItemType Directory -Force (Join-Path $root 'dist') | Out-Null
 foreach ($package in 'chatgpt', 'perplexity', 'openclaw') {
     $source = Join-Path $root $package

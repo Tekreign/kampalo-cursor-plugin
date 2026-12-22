@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kampalo",
   "version": "0.6.12",
-  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo. Tools can send messages and reports, publish ads, delete data and change team access; the README lists each.",
+  "description": "Brief Google Ads, Meta Ads, TikTok, GA4, SEO and Shopify performance in Kampalo; work leads and messages; run agents, alerts and reports; change campaigns and budgets when you confirm, or through rules and schedules you turn on in Kampalo. Tools can send messages and reports, publish ads and delete data; the README lists each.",
   "author": {
     "name": "Kampalo",
     "email": "connect@tekreign.com",
@@ -90,12 +90,12 @@
           ]
         },
         "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
-        "commerce": true,
-        "commerce_description": "Kampalo does not take card details in ChatGPT. When the user asks, Kampalo can return a Stripe Checkout link for a Kampalo plan or token pack, or change the plan on the card already saved in Kampalo, after the user confirms the price. Ad budget changes only adjust the user's own ad accounts."
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. Plans and billing are managed in Kampalo, outside ChatGPT. Ad budget changes only adjust the user's own ad accounts."
       },
       "publication": {
         "countries": ["US", "GB"],
-        "release_notes": "Adds TikTok, profit, the full SEO suite, leads and messaging, Meta campaign building, Kampalo agents and approvals, report schedules and boards. Nine skills cover performance, store profit, SEO, social and reviews, leads, Meta campaign building, client reports, automation and workspace setup."
+        "release_notes": "Adds TikTok, profit, the full SEO suite, leads and messaging, Meta campaign building, Kampalo agents and approvals, and report schedules. Nine skills cover performance, store profit, SEO, social and reviews, leads, Meta campaign building, client reports, automation and workspace setup."
       }
     }
   }
