@@ -5,7 +5,7 @@ description: SEO, AI visibility and content from Kampalo. Use when the user asks
 
 # SEO and content
 
-Use the Kampalo MCP tools (`kampalo`). If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so: parts of the SEO suite need Pro, Agency, or Solo with the SEO add-on. Never invent rankings, search volumes or scores.
+Use the Kampalo MCP tools (`kampalo`). If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so: some SEO features depend on what the account includes. Never invent rankings, search volumes or scores.
 
 The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand.
 

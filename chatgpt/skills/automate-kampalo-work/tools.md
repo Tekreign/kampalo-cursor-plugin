@@ -21,7 +21,7 @@ Rule platforms are `all`, `google` or `meta`. Leave out `rule_id` to create a ru
 | Tool | Notes |
 | --- | --- |
 | `automate_list_alert_rules`, `automate_upsert_alert_rule`, `automate_delete_alert_rule` | Metrics `roas`, `cpa`, `spend_pace`; operators `lt`, `lte`, `gt`, `gte`. Notify only |
-| `automate_list_seo_alert_rules`, `automate_upsert_seo_alert_rule`, `automate_delete_seo_alert_rule` | Metrics `gsc_position`, `gsc_ctr`, `gsc_clicks`, `ai_sessions`. Notify only. Pro, Agency, or Solo with the SEO add-on |
+| `automate_list_seo_alert_rules`, `automate_upsert_seo_alert_rule`, `automate_delete_seo_alert_rule` | Metrics `gsc_position`, `gsc_ctr`, `gsc_clicks`, `ai_sessions`. Notify only. Depends on the account. |
 | `automate_list_automation_rules`, `automate_upsert_automation_rule`, `automate_delete_automation_rule` | Pauses when ROAS stays low: `roas_threshold`, `consecutive_days`, `min_spend`, `confirm_live` |
 
 ## Campaigns
@@ -33,7 +33,7 @@ Rule platforms are `all`, `google` or `meta`. Leave out `rule_id` to create a ru
 
 To create, restructure or delete Meta campaigns use the `meta-campaign-builder` skill. There is no tool to create Google Ads or TikTok campaigns.
 
-## Agents and approvals (Pro or Agency)
+## Agents and approvals
 
 | Tool | Notes |
 | --- | --- |

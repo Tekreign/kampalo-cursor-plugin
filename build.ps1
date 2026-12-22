@@ -23,6 +23,23 @@ Get-ChildItem -Recurse -Filter SKILL.md (Join-Path $root 'chatgpt\skills') | For
     [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
 }
 
+# ChatGPT's guidelines also bar showing plans or promoting upgrades (saying a feature isn't
+# on the user's plan is fine), so name no plan tiers there.
+$plans = [ordered]@{
+    ' Pauses, budget changes, ads alerts, ROAS rules and agents need Pro or Agency.' = ''
+    ' Pro, Agency, or Solo with the SEO add-on |' = ' Depends on the account. |'
+    '## Agents and approvals (Pro or Agency)' = '## Agents and approvals'
+    ' (connecting needs a Solo, Pro or Agency plan)' = ''
+    ': parts of the SEO suite need Pro, Agency, or Solo with the SEO add-on.' = ': some SEO features depend on what the account includes.'
+    ' Do not buy add-ons or change the plan unless asked.' = ''
+}
+Get-ChildItem -Recurse -Filter *.md (Join-Path $root 'chatgpt\skills') | ForEach-Object {
+    $text = [IO.File]::ReadAllText($_.FullName)
+    foreach ($pair in $plans.GetEnumerator()) { $text = $text.Replace($pair.Key, $pair.Value) }
+    if ($text -match '\bSolo\b|Pro or Agency|Pro, Agency|add-on') { throw "ChatGPT skill still names a plan: $($_.FullName)" }
+    [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
+}
+
 New-Item -ItemType Directory -Force (Join-Path $root 'dist') | Out-Null
 foreach ($package in 'chatgpt', 'perplexity', 'openclaw') {
     $source = Join-Path $root $package

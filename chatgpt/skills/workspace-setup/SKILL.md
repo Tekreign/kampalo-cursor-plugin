@@ -46,7 +46,7 @@ Call `workspace_check_integrations` and `overview_get_account` to see what is co
 5. Name the person and the new role before changing access. Give the lowest role that does the job. `team_delete` is permanent.
 6. `team_set_brand_assignments` replaces everything a person has in that brand. To add one item use the assign tools.
 7. Monthly targets only track spend in Kampalo. They do not cap or change budgets at Google or Meta.
-8. Adding brands or connections can use up plan limits. Do not buy add-ons or change the plan unless asked.
+8. Adding brands or connections can use up plan limits.
 
 ## Answer
 
