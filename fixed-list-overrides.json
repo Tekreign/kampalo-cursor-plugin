@@ -25,6 +25,7 @@
   "to": "| A change reversed | `campaigns_set_status` for a pause or enable; a new `automate_propose_budget` for a budget |"
  },
  {
+  "only": "chatgpt",
   "file": "automate-kampalo-work/tools.md",
   "from": "`agents_list_skills`, `agents_start_run`",
   "to": "`agents_start_run`"
@@ -45,11 +46,13 @@
   "to": ""
  },
  {
+  "only": "chatgpt",
   "file": "automate-kampalo-work/tools.md",
   "from": "## Plan\n",
   "to": "## Usage\n"
  },
  {
+  "only": "chatgpt",
   "file": "automate-kampalo-work/tools.md",
   "from": "| `plan_get_current`, `plan_get_usage`, `plan_check_feature` | Plan and limits |",
   "to": "| `plan_get_usage` | Usage against the account's limits |"
@@ -120,11 +123,13 @@
   "to": ""
  },
  {
+  "only": "chatgpt",
   "file": "client-reports/SKILL.md",
   "from": "`range`, `board_id` or `delivery_timezone`. A board report needs `board_id`.",
   "to": "`range` or `delivery_timezone`."
  },
  {
+  "only": "chatgpt",
   "file": "client-reports/SKILL.md",
   "from": " They need a plan that includes scheduled reports.",
   "to": ""
@@ -368,5 +373,41 @@
   "file": "workspace-setup/SKILL.md",
   "from": "before adding a brand, person or connection",
   "to": "before adding a brand or connection"
+ },
+ {
+  "only": "claude",
+  "file": "automate-kampalo-work/tools.md",
+  "from": "| `agents_list_skills`, `agents_start_run` | Start on a `skill`, or a `goal` in plain words |",
+  "to": "| `agents_list_skills`, `agents_start_run` | Start a built-in job by its `skill` key. No written goal is taken |"
+ },
+ {
+  "only": "claude",
+  "file": "automate-kampalo-work/SKILL.md",
+  "from": "| Someone to look into a goal | `agents_start_run`, then `agents_list_approvals`. Uses Kai tokens. |",
+  "to": "| A built-in agent job run | `agents_list_skills`, then `agents_start_run` with its `skill` key, then `agents_list_approvals`. Uses Kai tokens. |"
+ },
+ {
+  "only": "claude",
+  "file": "automate-kampalo-work/tools.md",
+  "from": "`plan_get_current`, `plan_get_usage`, `plan_check_feature`",
+  "to": "`plan_get_current`, `plan_get_usage`"
+ },
+ {
+  "only": "claude",
+  "file": "client-reports/SKILL.md",
+  "from": " Put report settings without their own argument in `extra`, such as `platform`, `range`, `board_id` or `delivery_timezone`. A board report needs `board_id`.",
+  "to": " It also takes `platform`, `range` and `delivery_timezone`."
+ },
+ {
+  "only": "claude",
+  "file": "store-and-profit/SKILL.md",
+  "from": "Send percentages from 0 to 100 in `extra`: ",
+  "to": "Send percentages from 0 to 100: "
+ },
+ {
+  "only": "claude",
+  "file": "meta-campaign-builder/SKILL.md",
+  "from": "`promoted_object`, sent in `extra`.",
+  "to": "`promoted_object`."
  }
 ]

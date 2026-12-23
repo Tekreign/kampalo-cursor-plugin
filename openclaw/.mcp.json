@@ -3,7 +3,7 @@
     "kampalo": {
       "type": "http",
       "transport": "streamable-http",
-      "url": "https://be.kampalo.com/mcp",
+      "url": "https://be.kampalo.com/mcp?toolsets=all",
       "auth": "oauth"
     }
   }

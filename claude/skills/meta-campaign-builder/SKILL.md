@@ -1,6 +1,6 @@
 ---
 name: meta-campaign-builder
-description: Create and edit Facebook and Instagram ad campaigns, ad sets and ads through Kampalo, paused until the user approves them. Use when the user wants to build, launch, duplicate or change a Meta campaign, set its audience or ad set budget, attach a creative, or check the Meta pixel.
+description: Create and edit Facebook and Instagram ad campaigns, ad sets and ads through Kampalo, paused until the user approves them. Use when the user wants to build, launch, duplicate or change a Meta campaign, set its audience or ad set budget, or attach a creative.
 ---
 
 # Meta campaign builder
@@ -9,7 +9,7 @@ Use the Kampalo MCP tools (`kampalo`). If Kampalo isn't connected, ask the user 
 
 The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
 
-If a tool named here is not in your tool list, run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.
+If a tool named here is not in your tool list, it is not available in Claude: say so and point the user to that page in Kampalo.
 
 For reports on existing campaigns use `campaign-performance-brief`. For a simple pause or budget change use `automate-kampalo-work`. Kampalo cannot create Google Ads or TikTok campaigns.
 
@@ -20,18 +20,18 @@ Agree on the goal, ad account, countries and audience, daily or total budget, da
 | Look up | Tools |
 | --- | --- |
 | Ad account and currency | `meta_list_ad_accounts` |
-| Facebook Page | `meta_list_connections`, then `meta_list_pages` |
-| Pixel, and whether it receives events | `meta_list_pixels`, `meta_get_pixel_stats` |
+| Facebook Page | `meta_organic_list_pages` |
+| Pixel | Ask the user for the pixel id, shown in Meta Events Manager |
 | What worked before | `creatives_get_analysis`, `meta_get_top_spend_campaigns` |
-| Existing structure and ads | `meta_list_campaigns`, `meta_list_campaign_adsets`, `meta_list_adset_ads`, `meta_get_campaign_creatives` |
+| Existing structure and ads | `meta_list_campaigns`, `meta_list_adsets`, `meta_list_ads`, `meta_get_campaign_creatives` |
 
 ## Build in order
 
 1. **Show the whole plan** in one table: campaign, ad sets, ads, budget, dates, and status PAUSED.
 2. `meta_create_campaign`: `objective` is a Meta value such as `OUTCOME_TRAFFIC`, `OUTCOME_LEADS` or `OUTCOME_SALES`.
-3. `meta_create_adset` with the new `campaign_id`. `targeting` is a Meta targeting object, for example `{"geo_locations": {"countries": ["GB"]}}`. Set `optimization_goal` to match the objective; it defaults to `LINK_CLICKS`. Optimizing for a pixel event or a Page also needs `promoted_object`, sent in `extra`.
+3. `meta_create_adset` with the new `campaign_id`. `targeting` is a Meta targeting object, for example `{"geo_locations": {"countries": ["GB"]}}`. Set `optimization_goal` to match the objective; it defaults to `LINK_CLICKS`. Optimizing for a pixel event or a Page also needs `promoted_object`.
 4. `meta_create_ad` with the new `adset_id` and either a `creative_id` or a `creative` object. Kampalo cannot upload images or videos, so the media must already be in the Meta ad account.
-5. Read the result back with `meta_get_campaign`, `meta_list_campaign_adsets` and `meta_list_adset_ads`.
+5. Read the result back with `meta_get_campaign`, `meta_list_adsets` and `meta_list_ads`.
 
 Each call returns a preview until `confirm=true`. One yes to the full plan covers creating those paused items. If anything in the plan changes, ask again.
 

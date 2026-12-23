@@ -4,7 +4,7 @@
 
 Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes after you confirm them; some features you turn on, such as ROAS rules, follow-up sequences and report schedules, then act by themselves (see below).
 
-The server has over 500 tools, covering almost everything a person can do in the Kampalo app. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
+The server has over 500 tools. Which of them an app can reach depends on its address: Claude uses the plain address, a fixed list of 324 tools that are all named in [`claude/README.md`](claude/README.md), and can call nothing else. Cursor, Grok, Perplexity and OpenClaw use `?toolsets=all`, which adds tools that find and run the rest. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
 
 ## Installation
 
@@ -16,7 +16,7 @@ Until then, install from the plugin repo:
 grok plugin install Tekreign/kampalo-cursor-plugin
 ```
 
-Set `KAMPALO_MCP_API_KEY` to your personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). On first tool use Grok calls `https://be.kampalo.com/mcp` with `Authorization: Bearer …`.
+Set `KAMPALO_MCP_API_KEY` to your personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). On first tool use Grok calls `https://be.kampalo.com/mcp?toolsets=all` with `Authorization: Bearer …`.
 
 Your personal key already identifies you, so tools need no `user_id` or `user_email`.
 
@@ -73,7 +73,7 @@ The extension connects with `?toolsets=router`, which lists three tools (find, r
 
 ## Editing skills
 
-Edit only `skills/`, then run `./build.ps1`. It copies the skills into `claude/`, `chatgpt/` and `perplexity/` and rebuilds the ZIPs in `dist/`. Raise the version in every plugin manifest when you release. `server.json` describes the hosted server, so raise it only when that listing changes, then publish it to the MCP Registry.
+Edit only `skills/`, then run `./build.ps1`. It copies the skills into each package, removes what Claude and ChatGPT cannot call (`fixed-list-overrides.json`), checks that Claude's skills name only tools listed in `claude/README.md`, and rebuilds the ZIPs in `dist/`. When the server's tools change, replace that list with the output of `manage.py mcp_tool_table` from the backend. Raise the version in every plugin manifest when you release. `server.json` describes the hosted server, so raise it only when that listing changes, then publish it to the MCP Registry.
 
 ## What Kampalo keeps and shares
 
@@ -110,7 +110,7 @@ Each of these is off until you (or someone on your team) turns it on, and then a
 
 ## What the tools can do in your name
 
-This list covers every tool on the server, including tools left out of the default list that your AI app can still run by name or through `kampalo_run_write_tool`.
+This list covers every tool on the server, including those reached through `kampalo_run_write_tool`. Claude and ChatGPT reach fewer: see their own READMEs.
 
 - **Send**
   - An email to one lead per call, from your own connected Gmail or Outlook, so they see it is from you.
@@ -147,6 +147,7 @@ This list covers every tool on the server, including tools left out of the defau
 
 ## Changes
 
+- **0.6.13:** the plain server address is now a fixed list of tools, used by Claude. The other plugins use `?toolsets=all` and keep every tool.
 - **0.6.12:** no tool takes a list of email addresses or phone numbers: lead import and Meta conversion events are no longer tools, and leads are added one per call. The list above now names every tool that sends, publishes, deletes, pays or changes access, including tools outside the default list.
 - **0.6.11:** this list of changes.
 - **0.6.10:** the automation skill says what billing really does: no tool charges a card, and paying always happens on a Stripe page you open yourself.
@@ -159,7 +160,7 @@ This list covers every tool on the server, including tools left out of the defau
 | What | Value |
 | --- | --- |
 | MCP endpoint | `https://be.kampalo.com/mcp` (streamable HTTP) |
-| Fewer tools | Add `?toolsets=paid,seo` for some groups, or `?toolsets=router` for three tools that reach all of them. Groups: `paid`, `seo`, `analytics`, `commerce`, `content`, `automate`, `reports`, `leads`, `account`, `workspace` |
+| Which tools | No query: a fixed list. `?toolsets=all`: that list plus three tools that find and run the rest. `?toolsets=router`: only those three. `?toolsets=paid,seo`: only some groups. Groups: `paid`, `seo`, `analytics`, `commerce`, `content`, `automate`, `reports`, `leads`, `account`, `workspace` |
 | Auth | Grok and Cursor: `Authorization: Bearer ${KAMPALO_MCP_API_KEY}`. The others: OAuth sign-in |
 | Secret | Personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** (Solo, Pro and Agency). Scoped to your account, plan and role. |
 

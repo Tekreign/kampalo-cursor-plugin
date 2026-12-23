@@ -37,15 +37,12 @@ To create, restructure or delete Meta campaigns use the `meta-campaign-builder` 
 
 | Tool | Notes |
 | --- | --- |
-| `agents_list_skills`, `agents_start_run` | Start on a `skill`, or a `goal` in plain words |
+| `agents_list_skills`, `agents_start_run` | Start a built-in job by its `skill` key. No written goal is taken |
 | `agents_list_runs`, `agents_get_run` | Findings and tool calls |
 | `agents_list_approvals`, `agents_approve`, `agents_reject` | Kind is `campaign` or `request` |
-| `agents_undo_action` | Undo a pause, enable or budget change |
-| `agents_list_memory`, `agents_add_memory`, `agents_delete_memory` | Save only what the user said |
-| `agents_get_policy`, `agents_update_policy` | Admin. Turn agents on or off and set limits |
 
 ## Plan
 
 | Tool | Notes |
 | --- | --- |
-| `plan_get_current`, `plan_get_usage`, `plan_check_feature` | Plan and limits |
+| `plan_get_current`, `plan_get_usage` | Plan and limits |

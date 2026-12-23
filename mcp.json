@@ -2,7 +2,7 @@
   "mcpServers": {
     "kampalo": {
       "type": "http",
-      "url": "https://be.kampalo.com/mcp",
+      "url": "https://be.kampalo.com/mcp?toolsets=all",
       "headers": {
         "Authorization": "Bearer ${env:KAMPALO_MCP_API_KEY}"
       }

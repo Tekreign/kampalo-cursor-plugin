@@ -1,6 +1,6 @@
 ---
 name: campaign-performance-brief
-description: Brief marketing performance from Kampalo's synced data. Use when the user asks about Google Ads, Meta Ads, TikTok Ads, Search Ads 360, ROAS, spend, budget pacing, creatives or GA4 traffic, why ad results changed, or wants platforms or brands compared in Kampalo.
+description: Brief marketing performance from Kampalo's synced data. Use when the user asks about Google Ads, Meta Ads, TikTok Ads, ROAS, spend, budget pacing, creatives or GA4 traffic, why ad results changed, or wants platforms or brands compared in Kampalo.
 ---
 
 # Campaign performance brief
@@ -18,7 +18,7 @@ Tool names and parameters: [tools.md](tools.md)
 1. The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`.
 2. Pass `client_id` only when the user names a brand. Find it with `brands_list`. Otherwise omit it to use the active brand.
 3. Limit the period **only if the user asked for a range**. Each tool's schema says how it takes the period: they differ.
-4. If a tool named here is not in your tool list, run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.
+4. If a tool named here is not in your tool list, it is not available in Claude: say so and point the user to that page in Kampalo.
 
 ## Workflow
 
@@ -41,7 +41,6 @@ Tool names and parameters: [tools.md](tools.md)
 | Shopify store | `shopify_get_overview` |
 | Profit and lifetime value | `profit_get_contribution`, `profit_get_ltv` |
 | Facebook Page or Instagram | `meta_organic_get_overview` first, then the page or IG tool |
-| Everything for one website | `boards_list`, then `boards_get_overview` |
 
 3. Set `activity_only` on the ads summary and campaign tools when the user wants active campaigns only.
 4. Order campaigns by ROAS for "best ROAS" and by spend for "where is the money going".

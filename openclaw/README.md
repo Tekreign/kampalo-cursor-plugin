@@ -28,7 +28,7 @@ A browser opens: sign in with your Kampalo email and password and select **Allow
 To use a personal `kmp_…` key from Kampalo **Settings → Plugins & API keys** instead, set it on the server:
 
 ```bash
-openclaw mcp set kampalo '{"url":"https://be.kampalo.com/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer ${KAMPALO_MCP_API_KEY}"}}'
+openclaw mcp set kampalo '{"url":"https://be.kampalo.com/mcp?toolsets=all","transport":"streamable-http","headers":{"Authorization":"Bearer ${KAMPALO_MCP_API_KEY}"}}'
 ```
 
 To disconnect, run `openclaw plugins uninstall kampalo`, or revoke access in Kampalo.
@@ -63,7 +63,7 @@ To disconnect, run `openclaw plugins uninstall kampalo`, or revoke access in Kam
 
 ## What the plugin connects to
 
-The plugin contains nine skills and one remote MCP server, `https://be.kampalo.com/mcp`, run by Kampalo. It runs no code on your computer.
+The plugin contains nine skills and one remote MCP server, `https://be.kampalo.com/mcp?toolsets=all`, run by Kampalo. It runs no code on your computer.
 
 - **Reads** mostly return marketing data Kampalo has already synced for your account.
 - **Changes** are sent from Kampalo to the platform concerned, such as Google Ads, Meta, WhatsApp, your mailbox or WordPress.

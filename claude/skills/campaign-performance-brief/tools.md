@@ -1,6 +1,6 @@
 # Performance tools
 
-Server id: `kampalo`. The server has over 500 tools; these are the ones to start with. Each tool's own schema is the authority on its arguments.
+Server id: `kampalo`. These are the tools to start with. Each tool's own schema is the authority on its arguments.
 
 The tools marked * take the same optional brand, period and limit arguments. The others differ, so check their schema.
 
@@ -12,7 +12,6 @@ The tools marked * take the same optional brand, period and limit arguments. The
 | `meta_insights_compare_platforms` * | Google vs Meta |
 | `workspace_get_overall_stats`, `workspace_get_overall_trends` | Google and Meta totals and daily trends |
 | `brands_list` | Brands the user can open, for `client_id` |
-| `boards_list`, `boards_get_overview` | One dashboard per website, across channels |
 | `workspace_check_integrations`, `workspace_list_sync_jobs` | Connection health and sync status |
 
 ## Paid
@@ -25,11 +24,9 @@ The tools marked * take the same optional brand, period and limit arguments. The
 | `google_ads_get_search_terms` | Search terms that triggered ads | see schema |
 | `meta_ads_get_summary` * | Totals | `activity_only` |
 | `meta_ads_get_campaigns` * | Per campaign | `campaign_name`, `activity_only`, and the same order options |
-| `meta_get_campaign_breakdown_age_gender`, `_device`, `_hourly`, `_placement`, `_region` | One campaign by audience | see schema |
 | `google_ads_get_fatigue`, `meta_ads_get_fatigue` * | Ads losing effect | |
 | `meta_insights_get_anomalies` * | Unusual changes | |
 | `tiktok_list_connections`, `tiktok_get_analytics`, `tiktok_get_top_spend_ad` | TikTok Ads | see schema |
-| `sa360_get_overall_stats`, `sa360_list_campaigns` | Search Ads 360 | see schema |
 | `creatives_get_analysis` | Creative scores and winning patterns | `days`, `platform` (`all`, `meta`, `tiktok`), `limit` |
 | `budgets_list`, `budgets_get_pacing` | Monthly budgets, pacing and forecast | |
 

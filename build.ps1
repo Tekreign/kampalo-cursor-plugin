@@ -10,17 +10,19 @@ foreach ($package in 'claude', 'chatgpt', 'perplexity', 'openclaw') {
     Copy-Item -Recurse (Join-Path $root 'skills') $target
 }
 
-# ChatGPT's directory forbids generic "run any tool" executors and selling plans or credits,
-# so its server URL (?toolsets=direct) lists no router tools and can't call billing_*.
-# Rewrite the skills to match.
+# The Claude and ChatGPT directories allow no "run any tool" executor and must see every tool the
+# plugin can reach, so both connect to a fixed list (plain /mcp for Claude, ?toolsets=direct for
+# ChatGPT) with no router or billing tools. Rewrite their skills to match.
 $router = 'run it by name through `kampalo_run_read_tool` or `kampalo_run_write_tool`; `kampalo_find_tools` shows its arguments.'
 $billing = '(?m)^(\d+\. )\*\*Billing only when asked\.\*\*.*$'
-Get-ChildItem -Recurse -Filter SKILL.md (Join-Path $root 'chatgpt\skills') | ForEach-Object {
-    $text = [IO.File]::ReadAllText($_.FullName)
-    $text = $text.Replace($router, 'it is not available in ChatGPT: say so and point the user to that page in Kampalo.')
-    $text = [regex]::Replace($text, $billing, '$1**Billing stays in Kampalo.** No tool here sells, subscribes or charges; plans and payments are managed in Kampalo.')
-    if ($text -match 'kampalo_run_|kampalo_find_tools|billing_') { throw "ChatGPT skill still names a router or billing tool: $($_.FullName)" }
-    [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
+foreach ($app in @{ package = 'claude'; name = 'Claude' }, @{ package = 'chatgpt'; name = 'ChatGPT' }) {
+    Get-ChildItem -Recurse -Filter SKILL.md (Join-Path $root "$($app.package)\skills") | ForEach-Object {
+        $text = [IO.File]::ReadAllText($_.FullName)
+        $text = $text.Replace($router, "it is not available in $($app.name): say so and point the user to that page in Kampalo.")
+        $text = [regex]::Replace($text, $billing, '$1**Billing stays in Kampalo.** No tool here sells, subscribes or charges; plans and payments are managed in Kampalo.')
+        if ($text -match 'kampalo_run_|kampalo_find_tools|billing_') { throw "Skill still names a router or billing tool: $($_.FullName)" }
+        [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
+    }
 }
 
 # ChatGPT's guidelines also bar showing plans or promoting upgrades (saying a feature isn't
@@ -40,15 +42,34 @@ Get-ChildItem -Recurse -Filter *.md (Join-Path $root 'chatgpt\skills') | ForEach
     [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
 }
 
-# Skills may only promise what ChatGPT can call: chatgpt-overrides.json removes tools that
-# ?toolsets=direct leaves out. An edit that no longer matches skills/ stops the build.
-$overrides = [IO.File]::ReadAllText((Join-Path $root 'chatgpt-overrides.json')) | ConvertFrom-Json
-foreach ($edit in $overrides) {
-    $path = Join-Path $root "chatgpt\skills\$($edit.file)"
-    $text = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
-    if (-not $text.Contains($edit.from)) { throw "chatgpt-overrides.json no longer matches $($edit.file): $($edit.from)" }
-    [IO.File]::WriteAllText($path, $text.Replace($edit.from, $edit.to), (New-Object Text.UTF8Encoding $false))
+# Skills may only promise what the app can call: fixed-list-overrides.json removes tools the fixed
+# lists leave out ("only" limits an edit to one package). An edit that no longer matches skills/ stops the build.
+$overrides = [IO.File]::ReadAllText((Join-Path $root 'fixed-list-overrides.json')) | ConvertFrom-Json
+foreach ($package in 'claude', 'chatgpt') {
+    foreach ($edit in $overrides) {
+        if ($edit.only -and $edit.only -ne $package) { continue }
+        $path = Join-Path $root "$package\skills\$($edit.file)"
+        $text = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
+        if (-not $text.Contains($edit.from)) { throw "fixed-list-overrides.json no longer matches $package $($edit.file): $($edit.from)" }
+        [IO.File]::WriteAllText($path, $text.Replace($edit.from, $edit.to), (New-Object Text.UTF8Encoding $false))
+    }
 }
+
+# claude/README.md names every tool Claude can call (backend: manage.py mcp_tool_table). A Claude
+# skill may name no other tool.
+$listed = [regex]::Matches([IO.File]::ReadAllText((Join-Path $root 'claude\README.md')), '(?m)^\| `(\w+)` \| (Read|Change) \|') | ForEach-Object { $_.Groups[1].Value }
+$arguments = 'google_ads', 'meta_ads', 'google_customer_id', 'meta_ad_account_id', 'ai_sessions', 'meta_leads', 'meta_messaging'  # values, not tools
+if ($listed.Count -lt 100) { throw 'claude/README.md has no tool list' }
+$families = ($listed | ForEach-Object { $_.Split('_')[0] } | Sort-Object -Unique) + 'billing', 'boards', 'team', 'disconnect', 'slack', 'sa360', 'bing', 'kai', 'kampalo'
+Get-ChildItem -Recurse -Filter *.md (Join-Path $root 'claude\skills') | ForEach-Object {
+    $file = $_.FullName
+    foreach ($match in [regex]::Matches([IO.File]::ReadAllText($file), '`([a-z0-9]+(?:_[a-z0-9]+)+)`')) {
+        $name = $match.Groups[1].Value
+        if ($families -contains $name.Split('_')[0] -and ($listed + $arguments) -notcontains $name) { Write-Warning "Not a listed tool: $name in $file"; $script:bad = $true }
+    }
+}
+if ($script:bad) { throw 'A Claude skill names something that is not in the tool list in claude/README.md' }
+
 $unlisted = '`(boards_|team_|disconnect_|slack_|sa360_|bing_|agents_(undo|list_skills|list_memory|add_|delete_|get_policy|update_)|plan_(get_current|check)|\w+_moderation|connect_calendly)'
 Get-ChildItem -Recurse -Filter *.md (Join-Path $root 'chatgpt\skills') | ForEach-Object {
     $text = [IO.File]::ReadAllText($_.FullName).Replace('signed-in account or personal key', 'signed-in account')
