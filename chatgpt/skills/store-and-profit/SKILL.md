@@ -7,7 +7,7 @@ description: Shopify sales and profitability from Kampalo. Use when the user ask
 
 Use the Kampalo MCP tools (`kampalo`). If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so. Never invent sales, costs or margins.
 
-The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
+The signed-in account already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
 
 If a tool named here is not in your tool list, it is not available in ChatGPT: say so and point the user to that page in Kampalo.
 
@@ -21,7 +21,7 @@ If a tool named here is not in your tool list, it is not available in ChatGPT: s
 | Profit after ads and costs | `profit_get_cost_settings`, then `profit_get_contribution` |
 | Lifetime value, repeat rate, LTV:CAC, cohorts | `shopify_get_ltv` (`window_days`: 30, 60, 90, 180 or 365) |
 | Where shoppers drop out | `analytics_get_checkout_funnel` (GA4) |
-| Old or missing data | `shopify_get_sync_status`, then `shopify_sync_store` |
+| Old or missing data | `shopify_get_sync_status`. Start a new store sync in the Kampalo app. |
 
 ## Reading the numbers
 

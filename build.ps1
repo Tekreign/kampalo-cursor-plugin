@@ -40,6 +40,29 @@ Get-ChildItem -Recurse -Filter *.md (Join-Path $root 'chatgpt\skills') | ForEach
     [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
 }
 
+# Skills may only promise what ChatGPT can call: chatgpt-overrides.json removes tools that
+# ?toolsets=direct leaves out. An edit that no longer matches skills/ stops the build.
+$overrides = [IO.File]::ReadAllText((Join-Path $root 'chatgpt-overrides.json')) | ConvertFrom-Json
+foreach ($edit in $overrides) {
+    $path = Join-Path $root "chatgpt\skills\$($edit.file)"
+    $text = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
+    if (-not $text.Contains($edit.from)) { throw "chatgpt-overrides.json no longer matches $($edit.file): $($edit.from)" }
+    [IO.File]::WriteAllText($path, $text.Replace($edit.from, $edit.to), (New-Object Text.UTF8Encoding $false))
+}
+$unlisted = '`(boards_|team_|disconnect_|slack_|sa360_|bing_|agents_(undo|list_skills|list_memory|add_|delete_|get_policy|update_)|plan_(get_current|check)|\w+_moderation|connect_calendly)'
+Get-ChildItem -Recurse -Filter *.md (Join-Path $root 'chatgpt\skills') | ForEach-Object {
+    $text = [IO.File]::ReadAllText($_.FullName).Replace('signed-in account or personal key', 'signed-in account')
+    if ($text -match $unlisted) { throw "ChatGPT skill names a tool ChatGPT cannot call ($($Matches[0])): $($_.FullName)" }
+    [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding $false))
+}
+
+# The only categories OpenAI's upload accepts (plugin_category_unknown in
+# https://developers.openai.com/plugins/deploy/submission-errors).
+$categories = 'Productivity', 'Creativity', 'Developer Tools', 'Business & Operations', 'Data & Analytics', 'Communication',
+    'Education & Research', 'Security', 'Finance', 'Healthcare', 'Travel', 'Entertainment', 'Other'
+$category = ([IO.File]::ReadAllText((Join-Path $root 'chatgpt\plugin.json')) | ConvertFrom-Json).extensions.'com.openai'.interface.category
+if ($categories -cnotcontains $category) { throw "OpenAI does not accept the category '$category'" }
+
 New-Item -ItemType Directory -Force (Join-Path $root 'dist') | Out-Null
 foreach ($package in 'chatgpt', 'perplexity', 'openclaw') {
     $source = Join-Path $root $package

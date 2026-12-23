@@ -1,6 +1,6 @@
 ---
 name: automate-kampalo-work
-description: Make changes through Kampalo, most of them only after the user confirms. Use when the user asks to pause or enable a campaign, change a campaign budget, set alerts or ROAS rules, run Kampalo agents, approve or undo what agents propose, or start or cancel the Kampalo plan.
+description: Make changes through Kampalo, most of them only after the user confirms. Use when the user asks to pause or enable a campaign, change a campaign budget, set alerts or ROAS rules, run Kampalo agents, or approve what agents propose.
 ---
 
 # Automate Kampalo work
@@ -9,11 +9,11 @@ Use the Kampalo MCP tools (`kampalo`) to **read first**, then act. Catalog: [too
 
 If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so. Never claim a change was made unless the tool says it was.
 
-The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
+The signed-in account already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand (`brands_list`).
 
 If a tool named here is not in your tool list, it is not available in ChatGPT: say so and point the user to that page in Kampalo.
 
-Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta campaigns), `client-reports` (reports, schedules, boards), `workspace-setup` (connections, brands, team, monthly targets), `leads-and-conversations` (leads and messages).
+Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta campaigns), `client-reports` (reports, schedules), `workspace-setup` (connections, brands, monthly targets), `leads-and-conversations` (leads and messages).
 
 ## How changes are confirmed
 
@@ -31,7 +31,7 @@ Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta ca
 3. **Say when money is involved.** Enabling a campaign starts spending. Budgets in `meta_update_*` are in the currency's minor units (cents).
 4. **Warn before permanent deletes.** Say what will be lost, and delete only what the user named.
 5. **Billing stays in Kampalo.** No tool here sells, subscribes or charges; plans and payments are managed in Kampalo.
-6. **Auto-approval is set only in the Kampalo app.** `agents_update_policy` cannot turn it on; if the user wants it, tell them where to find it in the app. Do not turn agents on unless the user asks.
+6. **Agent settings are changed only in the Kampalo app.** That covers auto-approval, limits and turning agents on or off.
 7. **Never ask for passwords, API keys or tokens in chat.** Send the user to Kampalo's settings to add a person or a key.
 8. **Do not invent thresholds.** Ask for the ROAS, CPA or spend limit if the user gave none.
 9. **Roles and plans apply.** Alert and ROAS rules need an admin. Show the error text when a user is not allowed.
@@ -46,7 +46,7 @@ Other jobs have their own skill: `meta-campaign-builder` (create or edit Meta ca
 | Weak campaigns paused automatically | ROAS rule, dry run first |
 | Someone to look into a goal | `agents_start_run`, then `agents_list_approvals`. Uses Kai tokens. |
 | To decide on agent proposals | `agents_list_approvals`, then `agents_approve` or `agents_reject` |
-| A change reversed | `agents_undo_action` for a pause, enable or budget change |
+| A change reversed | `campaigns_set_status` for a pause or enable; a new `automate_propose_budget` for a budget |
 
 ## Answer
 

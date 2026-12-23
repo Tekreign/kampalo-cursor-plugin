@@ -1,13 +1,13 @@
 ---
 name: seo-and-content
-description: SEO, AI visibility and content from Kampalo. Use when the user asks about Search Console or Bing, rankings, keywords, competitors, backlinks, indexing, sitemaps, Lighthouse or page speed, how AI assistants mention their brand, or content ideas and briefs.
+description: SEO, AI visibility and content from Kampalo. Use when the user asks about Search Console, rankings, keywords, competitors, backlinks, indexing, sitemaps, Lighthouse or page speed, how AI assistants mention their brand, or content ideas and briefs.
 ---
 
 # SEO and content
 
 Use the Kampalo MCP tools (`kampalo`). If Kampalo isn't connected, ask the user to connect it and sign in. If a tool returns an error or `upgrade_required`, say so: some SEO features depend on what the account includes. Never invent rankings, search volumes or scores.
 
-The signed-in account or personal key already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand.
+The signed-in account already identifies the user. Do not ask for or pass `user_id` / `user_email`. Pass `client_id` only when the user names a brand.
 
 If a tool named here is not in your tool list, it is not available in ChatGPT: say so and point the user to that page in Kampalo.
 
@@ -26,12 +26,11 @@ Most SEO tools need `site_url`, the connected Search Console property. Get it fr
 | Competitors | `seo_list_competitor_sites`, `seo_compare_competitor` |
 | Mentions in AI answers | `seo_intel_get_ai_visibility`, `seo_intel_get_ai_share_of_voice` |
 | Backlinks and outreach | `seo_intel_list_backlinks`, `seo_intel_get_link_gap` |
-| Indexing problems | `seo_intel_get_search_health`, `search_console_get_url_inspection` |
+| Indexing problems | `seo_intel_get_search_health`, `search_console_inspect_url` |
 | Speed | `lighthouse_get_overview`, `seo_intel_get_field_speed` |
 | Titles and descriptions | `search_get_page_metadata` |
 | One page | `seo_intel_inspect_page` |
 | Internal links, structured data, AI crawlers | `seo_intel_get_site_structure` |
-| Bing | `bing_get_site` |
 | Paid and organic overlap | `search_get_paid_organic` |
 | What to write | `content_list_ideas`, `seo_intel_list_clusters` |
 
@@ -44,12 +43,11 @@ Audits, refreshes and submissions return a preview until you pass `confirm=true`
 | Full audit | `seo_run_suite`, then `seo_get_suite_run` |
 | Speed test for one URL | `lighthouse_run_audit` |
 | Track keywords or a competitor | `seo_intel_add_keywords` (up to 50 at once), `seo_add_competitor_site` |
-| Sitemaps and indexing | `search_console_submit_sitemap`, `bing_submit_sitemap`, `seo_intel_indexnow` |
+| Sitemaps and indexing | `search_console_submit_sitemap`, `seo_intel_indexnow` |
 | Content brief | `content_create_idea`, `content_generate_brief`, then `content_get_brief_run` |
 
 - Audits run in the background. Check the result tool; do not start the same job twice.
 - For Google reviews use the `social-and-reviews` skill.
-- `search_console_notify_indexing` is only for the page types Google supports (job postings and livestreams). Use sitemaps for other pages.
 - For alerts on positions, clicks or AI visits, use the `automate-kampalo-work` skill.
 
 ## Answer
