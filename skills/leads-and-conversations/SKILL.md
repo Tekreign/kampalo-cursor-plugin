@@ -22,6 +22,7 @@ If a tool named here is not in your tool list, run it by name through `kampalo_r
 | Stage, owner, notes or branch changed | `leads_update`; `leads_move` for several. Ids come from `leads_list_stages`, `leads_list_team` and `leads_list_branches` |
 | Follow-up tasks | `leads_list_tasks`, `leads_create_task`, `leads_update_task` |
 | A message sent | `conversations_get_lead` for the open channels, then `conversations_send` |
+| A reusable message template | `conversations_list_templates`, `conversations_create_template` (plain-text `body`, may use `{{first_name}}`), `conversations_update_template`. Saving one sends nothing. |
 | Automatic follow-up | `conversations_list_sequences`, `conversations_create_sequence`, `conversations_stop_sequence` |
 | Leads routed to branches | `leads_create_branch`, `leads_update_branch`, `leads_reroute` |
 | Google Sheets | `leads_get_sheet`, `leads_create_sheet` |

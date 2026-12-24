@@ -84,7 +84,7 @@ Each of these is off until you (or someone on your team) turns it on, and then a
 
 ## What Claude can and cannot do
 
-The server gives Claude a fixed list of 324 tools, all named under "Every tool and its job" below. It refuses a call to anything else. No tool runs another tool by name, takes code or a command, or passes a free-form request to an AI agent.
+The server gives Claude a fixed list of 328 tools, all named under "Every tool and its job" below. It refuses a call to anything else. No tool runs another tool by name, takes code or a command, or passes a free-form request to an AI agent.
 
 **Claude can, in your name:**
 
@@ -102,10 +102,11 @@ The server gives Claude a fixed list of 324 tools, all named under "Every tool a
   - Reply to Google reviews.
   - Make WordPress drafts, and change the search title, description and H1 of live WordPress pages.
 - **Delete**
-  - Leads, follow-up tasks and sequences; cancel meetings.
+  - Leads, follow-up tasks, sequences and message templates; cancel meetings.
   - Meta campaigns, ad sets and ads.
   - Monthly budgets, alert and automation rules, and tracked competitor sites.
 - **Set up**
+  - Write and change message templates your team can reuse for leads. Saving one sends nothing.
   - Add and edit brands, and edit your own profile.
   - Get a sign-in link to connect a platform. You sign in yourself in the browser. Calendly is the exception: it is connected with a token you create there, which you can also enter in the Kampalo app.
 
@@ -421,20 +422,24 @@ These are done by you in the Kampalo app, where Kampalo offers them.
 | `reports_run_schedule` | Change | Run a scheduled report now |
 | `reports_update_schedule` | Change | Change a scheduled report (same fields as when it was created) |
 
-### Leads and messages (33)
+### Leads and messages (37)
 
 | Tool | Kind | Job |
 | --- | --- | --- |
 | `conversations_create_sequence` | Change | Create a follow-up sequence |
+| `conversations_create_template` | Change | Save a message template the team can reuse for any lead |
 | `conversations_delete_sequence` | Change | Delete a sequence |
+| `conversations_delete_template` | Change | Delete a message template |
 | `conversations_get_lead` | Read | Messages with a lead on every channel, what can be sent now, and active sequences |
 | `conversations_get_meta` | Read | Messenger and Instagram messaging status |
 | `conversations_get_whatsapp` | Read | WhatsApp number and message templates |
 | `conversations_list_mailboxes` | Read | Gmail and Outlook mailboxes |
 | `conversations_list_sequences` | Read | Automatic follow-up sequences and steps |
+| `conversations_list_templates` | Read | Message templates the team reuses for leads |
 | `conversations_send` | Change | Send one message to one lead, from your own connected mailbox or business number, so they see who it is from |
 | `conversations_stop_sequence` | Change | Stop a running sequence for one lead |
 | `conversations_update_sequence` | Change | Change a sequence |
+| `conversations_update_template` | Change | Change a message template |
 | `leads_create` | Change | Add one lead |
 | `leads_create_task` | Change | Add a follow-up task |
 | `leads_delete` | Change | Erase a lead and its answers for good |

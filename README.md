@@ -4,7 +4,7 @@
 
 Kampalo's hosted MCP server for AI assistants, packaged for Grok Build, Cursor, Claude, Gemini CLI, ChatGPT and Perplexity. Assistants can read your ads, analytics, SEO, Shopify and leads data, and make changes after you confirm them; some features you turn on, such as ROAS rules, follow-up sequences and report schedules, then act by themselves (see below).
 
-The server has over 500 tools. Which of them an app can reach depends on its address: Claude uses the plain address, a fixed list of 324 tools that are all named in [`claude/README.md`](claude/README.md), and can call nothing else. Cursor, Grok, Perplexity and OpenClaw use `?toolsets=all`, which adds tools that find and run the rest. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
+The server has over 500 tools. Which of them an app can reach depends on its address: Claude uses the plain address, a fixed list of 328 tools that are all named in [`claude/README.md`](claude/README.md), and can call nothing else. Cursor, Grok, Perplexity and OpenClaw use `?toolsets=all`, which adds tools that find and run the rest. The app's roles and plan limits apply to every call. In-app Kai chat is separate.
 
 ## Installation
 
